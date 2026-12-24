@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-labelledby="t">
+  <title id="t">Copo com Bico Pituca</title>
+  <defs>
+    <linearGradient id="ceu" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5BC5F2"/>
+      <stop offset="1" stop-color="#149CDF"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="#EAF6FE"/>
+  <circle cx="108" cy="132" r="56" fill="#35AEEB" opacity="0.14"/>
+  <circle cx="692" cy="96" r="30" fill="#35AEEB" opacity="0.18"/>
+  <circle cx="716" cy="610" r="74" fill="#35AEEB" opacity="0.10"/>
+  <circle cx="86" cy="664" r="26" fill="#FFC31F" opacity="0.35"/>
+  <circle cx="400" cy="340" r="212" fill="url(#ceu)"/>
+  <circle cx="330" cy="248" r="40" fill="#FFFFFF" opacity="0.18"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M318 322 L334 452 a22 22 0 0 0 22 19 h88 a22 22 0 0 0 22 -19 L482 322 Z"/>
+    <rect x="300" y="286" width="200" height="36" rx="18"/>
+    <rect x="364" y="228" width="72" height="58" rx="26"/>
+    <path d="M316 346 C254 356 256 428 330 434"/>
+    <path d="M484 346 C546 356 544 428 470 434"/>
+    <path d="M364 376 h72" opacity="0.65"/>
+  </g>
+  <text x="400" y="648" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-weight="700" font-size="46" fill="#143F8C">Copo com Bico</text>
+  <text x="400" y="700" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-weight="600" font-size="27" fill="#56677A">Linha Pituca</text>
+</svg>

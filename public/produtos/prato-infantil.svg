@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-labelledby="t">
+  <title id="t">Prato Infantil Pituca</title>
+  <defs>
+    <linearGradient id="ceu" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5BC5F2"/>
+      <stop offset="1" stop-color="#149CDF"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="#EAF6FE"/>
+  <circle cx="112" cy="120" r="48" fill="#35AEEB" opacity="0.14"/>
+  <circle cx="700" cy="150" r="34" fill="#35AEEB" opacity="0.18"/>
+  <circle cx="702" cy="640" r="66" fill="#35AEEB" opacity="0.10"/>
+  <circle cx="92" cy="650" r="24" fill="#FFC31F" opacity="0.35"/>
+  <circle cx="400" cy="340" r="212" fill="url(#ceu)"/>
+  <circle cx="330" cy="248" r="40" fill="#FFFFFF" opacity="0.18"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="400" cy="358" rx="188" ry="104"/>
+    <ellipse cx="400" cy="352" rx="118" ry="62"/>
+  </g>
+  <path d="M400 372 c-10 -26 -52 -22 -52 6 c0 22 30 38 52 52 c22 -14 52 -30 52 -52 c0 -28 -42 -32 -52 -6 Z" fill="#FFFFFF" opacity="0.92"/>
+  <text x="400" y="648" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-weight="700" font-size="46" fill="#143F8C">Prato Infantil</text>
+  <text x="400" y="700" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-weight="600" font-size="27" fill="#56677A">Linha Pituca</text>
+</svg>
