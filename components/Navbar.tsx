@@ -1,73 +1,149 @@
 'use client';
-import React, { useState } from 'react';
-import {
-  HoveredLink,
-  Menu,
-  MenuItem,
-  ProductItem,
-} from '@/components/ui/navbar-menu';
-import { cn } from '@/lib/utils';
+
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { Menu, X } from 'lucide-react';
+import {
+  MobileNavLink,
+  NavbarLink,
+  type NavItem,
+} from '@/components/ui/navbar-menu';
 import { ModeToggle } from './dark-mode';
+import { cn, PITUCA_EASE } from '@/lib/utils';
+
+const NAV_ITEMS: NavItem[] = [
+  { href: '/', label: 'Home' },
+  { href: '/produtos', label: 'Produtos' },
+  { href: '/sobre', label: 'Sobre' },
+  { href: '/faq', label: 'FAQ' },
+  { href: '/contato', label: 'Contato' },
+];
 
 export function Navbar({ className }: { className?: string }) {
-  const [active, setActive] = useState<string | null>(null);
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const reduceMotion = useReducedMotion();
+
+  const isActive = (href: string) =>
+    href === '/'
+      ? pathname === '/'
+      : pathname === href || pathname.startsWith(`${href}/`);
+
+  // Fecha o painel mobile ao navegar (ajuste durante o render, sem effect).
+  const [lastPathname, setLastPathname] = useState(pathname);
+  if (lastPathname !== pathname) {
+    setLastPathname(pathname);
+    setOpen(false);
+  }
+
+  // Esc fecha o painel e devolve o foco ao botão.
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setOpen(false);
+        triggerRef.current?.focus();
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [open]);
+
+  // Trava o scroll da página enquanto o painel está aberto.
+  useEffect(() => {
+    if (!open) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, [open]);
 
   return (
-    <div
-      className={cn('fixed top-10 inset-x-0 max-w-4xl mx-auto z-50', className)}
-    >
-      <Menu setActive={setActive}>
-        <MenuItem
-          setActive={setActive}
-          active={active}
-          item={
+    <header className={cn('fixed inset-x-0 top-0 z-50', className)}>
+      <div className="border-b border-pituca-primary/10 bg-pituca-white/80 backdrop-blur-md dark:border-border dark:bg-background/80">
+        <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+          <Link
+            href="/"
+            aria-label="Pituca — ir para a página inicial"
+            className="shrink-0 rounded-xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          >
             <Image
-              className="w-8 h-8"
-              src="/pituca-logo-4x-background.png"
-              width={100}
-              height={100}
-              alt="Pituca logo"
-              priority
+              src="/pituca-logo.png"
+              alt=""
+              width={96}
+              height={96}
+              loading="eager"
+              className="size-10 rounded-xl object-cover shadow-sm shadow-pituca-primary/20"
             />
-          }
-        >
-          <div className="flex flex-col space-y-4 text-sm">
-            <HoveredLink href="/"></HoveredLink>
-          </div>
-        </MenuItem>
+          </Link>
 
-        <MenuItem setActive={setActive} active={active} item="Home">
-          <div className="flex flex-col space-y-4 text-sm text-pituca-quaternary">
-            <HoveredLink href="/">Home</HoveredLink>
-          </div>
-        </MenuItem>
+          <nav
+            aria-label="Principal"
+            className="hidden items-center gap-1 md:flex"
+          >
+            {NAV_ITEMS.map((item) => (
+              <NavbarLink
+                key={item.href}
+                {...item}
+                active={isActive(item.href)}
+              />
+            ))}
+          </nav>
 
-        <MenuItem setActive={setActive} active={active} item="Produtos">
-          <div className="flex flex-col space-y-4 text-sm text-pituca-quaternary">
-            <HoveredLink href="/contact">Produtos</HoveredLink>
+          <div className="flex items-center gap-2">
+            <ModeToggle />
+            <button
+              ref={triggerRef}
+              type="button"
+              onClick={() => setOpen((value) => !value)}
+              aria-expanded={open}
+              aria-controls="menu-mobile"
+              aria-label={open ? 'Fechar menu' : 'Abrir menu'}
+              className="inline-flex size-10 items-center justify-center rounded-xl border border-pituca-primary/15 text-pituca-primary transition-colors outline-none hover:bg-pituca-background-white focus-visible:ring-3 focus-visible:ring-ring/50 md:hidden dark:border-border dark:text-foreground dark:hover:bg-card"
+            >
+              {open ? (
+                <X aria-hidden className="size-5" />
+              ) : (
+                <Menu aria-hidden className="size-5" />
+              )}
+            </button>
           </div>
-        </MenuItem>
+        </div>
+      </div>
 
-        <MenuItem setActive={setActive} active={active} item="Sobre">
-          <div className="flex flex-col space-y-4 text-sm text-pituca-quaternary">
-            <HoveredLink href="/sobre">Sobre</HoveredLink>
-          </div>
-        </MenuItem>
-
-        <MenuItem setActive={setActive} active={active} item="Contato">
-          <div className="flex flex-col space-y-4 text-sm text-pituca-quaternary">
-            <HoveredLink href="/contato">Contato</HoveredLink>
-          </div>
-        </MenuItem>
-
-        <MenuItem setActive={setActive} active={active} item="FAQ">
-          <div className="flex flex-col space-y-4 text-sm">
-            <HoveredLink href="/faq">FAQ</HoveredLink>
-          </div>
-        </MenuItem>
-        <ModeToggle />
-      </Menu>
-    </div>
+      <AnimatePresence>
+        {open && (
+          <motion.nav
+            id="menu-mobile"
+            aria-label="Menu principal"
+            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -16 }}
+            transition={{ duration: reduceMotion ? 0.15 : 0.3, ease: PITUCA_EASE }}
+            className="fixed inset-x-0 top-16 bottom-0 overflow-y-auto bg-pituca-white/95 px-4 pt-6 pb-12 backdrop-blur-xl md:hidden dark:bg-background/95"
+          >
+            <ul className="mx-auto flex w-full max-w-7xl flex-col gap-1.5">
+              {NAV_ITEMS.map((item) => (
+                <li key={item.href}>
+                  <MobileNavLink
+                    {...item}
+                    active={isActive(item.href)}
+                    onNavigate={() => setOpen(false)}
+                  />
+                </li>
+              ))}
+            </ul>
+            <p className="mt-10 text-center text-sm font-medium text-pituca-tertiary dark:text-muted-foreground">
+              Coisa de criança.<sup>®</sup>
+            </p>
+          </motion.nav>
+        )}
+      </AnimatePresence>
+    </header>
   );
 }
