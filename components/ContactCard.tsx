@@ -58,8 +58,11 @@ export default function ContactCard({
         aria-hidden="true"
         className={cn(
           'flex size-12 shrink-0 items-center justify-center rounded-2xl sm:size-14',
+          // O card destaque é amarelo FIXO nos 2 temas: texto/ícone em marinho
+          // fixo (pituca-navy, 6,2:1) e vidro branco fixo, nunca tokens que
+          // clareiam no tema escuro.
           highlight
-            ? 'bg-pituca-white/50 text-pituca-quaternary'
+            ? 'bg-white/60 text-pituca-navy'
             : 'bg-pituca-background-white text-pituca-primary dark:bg-pituca-primary/15',
         )}
       >
@@ -71,7 +74,7 @@ export default function ContactCard({
           className={cn(
             'text-lg font-bold sm:text-xl',
             highlight
-              ? 'text-pituca-quaternary'
+              ? 'text-pituca-navy'
               : 'text-pituca-quaternary dark:text-pituca-background-white',
           )}
         >
@@ -94,7 +97,7 @@ export default function ContactCard({
           <p
             className={cn(
               'font-semibold break-words',
-              highlight ? 'text-pituca-quaternary' : 'text-pituca-primary',
+              highlight ? 'text-pituca-navy' : 'text-pituca-primary',
             )}
           >
             {value}
@@ -106,7 +109,7 @@ export default function ContactCard({
             className={cn(
               'text-sm leading-relaxed',
               highlight
-                ? 'text-pituca-quaternary/80'
+                ? 'text-pituca-navy/90'
                 : 'text-pituca-tertiary dark:text-pituca-background-white/70',
             )}
           >
@@ -120,7 +123,7 @@ export default function ContactCard({
           aria-hidden="true"
           className={cn(
             'absolute top-6 right-6 size-5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none',
-            highlight ? 'text-pituca-quaternary/70' : 'text-pituca-primary/50',
+            highlight ? 'text-pituca-navy/70' : 'text-pituca-primary/50',
           )}
         />
       )}

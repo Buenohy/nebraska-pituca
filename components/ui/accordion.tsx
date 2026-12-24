@@ -45,7 +45,7 @@ function AccordionTrigger({
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(
-          'group flex w-full cursor-pointer items-center justify-between gap-4 rounded-3xl px-5 py-4 text-left text-base font-semibold text-pituca-quaternary transition-colors outline-none select-none hover:text-pituca-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pituca-primary sm:px-7 sm:py-5 sm:text-lg dark:text-pituca-background-white',
+          'group flex w-full cursor-pointer items-center justify-between gap-4 rounded-3xl px-5 py-4 text-left text-base font-semibold text-pituca-quaternary transition-colors outline-none select-none hover:text-pituca-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pituca-primary data-panel-open:text-pituca-primary sm:px-7 sm:py-5 sm:text-lg dark:text-pituca-background-white dark:data-panel-open:text-pituca-primary',
           className,
         )}
         {...props}

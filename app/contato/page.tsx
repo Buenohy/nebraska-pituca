@@ -2,17 +2,47 @@ import type { Metadata } from 'next';
 import { Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 import ContactCard from '@/components/ContactCard';
+import {
+  ADDRESS_DISPLAY,
+  EMAIL,
+  HOURS_DISPLAY,
+  MAPS_EMBED_URL,
+  MAPS_URL,
+  PHONE_DISPLAY,
+  PHONE_TEL,
+  WHATSAPP_URL,
+} from '@/lib/site';
+
+const PAGE_TITLE = 'Contato | Pituca';
+const PAGE_DESCRIPTION =
+  'Fale com a Pituca: WhatsApp e telefone (11) 4506-9199 ou contato@pituca.com.br. Atendimento de segunda a sexta, das 8h às 17h. Ipiranga, São Paulo/SP.';
 
 export const metadata: Metadata = {
   title: 'Contato',
-  description:
-    'Fale com a Pituca pelo WhatsApp, telefone (11) 4506-9199 ou e-mail contato@pituca.com.br. Atendimento de segunda a sexta, das 8h às 17h. Ipiranga — São Paulo/SP.',
+  description: PAGE_DESCRIPTION,
+  openGraph: {
+    type: 'website',
+    locale: 'pt_BR',
+    siteName: 'Pituca',
+    url: '/contato',
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    images: [
+      {
+        url: '/og-pituca.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Logo Pituca — Coisa de criança.®',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    images: ['/og-pituca.jpg'],
+  },
 };
-
-const WHATSAPP_URL = 'https://wa.me/551145069199';
-const MAPS_URL = 'https://maps.app.goo.gl/PH52FSrAqDCgdULL9';
-const MAPS_EMBED_URL =
-  'https://www.google.com/maps?q=Ipiranga%2C+S%C3%A3o+Paulo+-+SP&z=14&hl=pt-BR&output=embed';
 
 export default function ContatoPage() {
   return (
@@ -26,12 +56,12 @@ export default function ContatoPage() {
 
       <div className="relative flex w-full max-w-7xl flex-col gap-12 px-6 py-8 pb-24 sm:px-12 lg:px-16">
         <header className="mt-20 flex flex-col items-center gap-4 text-center motion-safe:animate-in motion-safe:fill-mode-backwards motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-700">
-          <h1 className="text-4xl font-bold text-pituca-primary sm:text-5xl">
+          <h1 className="font-heading text-4xl font-bold text-pituca-primary sm:text-5xl">
             Fale com a gente
           </h1>
           <p className="max-w-2xl text-lg text-pituca-tertiary dark:text-pituca-background-white/75">
-            Atendimento direto, sem formulários: escolha o canal que preferir e
-            fale agora com a equipe Pituca.
+            Sem formulário e sem espera no menu: escolha um canal e fale
+            direto com a equipe Pituca.
           </p>
         </header>
 
@@ -47,8 +77,8 @@ export default function ContatoPage() {
           <ContactCard
             highlight
             title="WhatsApp"
-            value="(11) 4506-9199"
-            description="Nosso canal mais rápido: chame a equipe e receba resposta em horário comercial."
+            value={PHONE_DISPLAY}
+            description="O caminho mais rápido: chame a gente e receba resposta em horário comercial."
             icon={<FaWhatsapp className="size-7" />}
             href={WHATSAPP_URL}
             external
@@ -57,25 +87,25 @@ export default function ContatoPage() {
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             <ContactCard
               title="Telefone"
-              value="(11) 4506-9199"
-              description="Ligue para o nosso atendimento em horário comercial."
+              value={PHONE_DISPLAY}
+              description="Prefere ligar? A gente atende em horário comercial."
               icon={<Phone className="size-6" />}
-              href="tel:+551145069199"
+              href={PHONE_TEL}
               delay={0.1}
             />
             <ContactCard
               title="E-mail"
-              value="contato@pituca.com.br"
-              description="Para dúvidas detalhadas, trocas, sugestões e parcerias."
+              value={EMAIL}
+              description="Para o que pede mais detalhe: trocas, sugestões e parcerias."
               icon={<Mail className="size-6" />}
-              href="mailto:contato@pituca.com.br"
+              href={`mailto:${EMAIL}`}
               delay={0.2}
             />
-            {/* TODO: confirmar horário com o cliente */}
+            {/* TODO: confirmar horário com o cliente (HOURS_DISPLAY, lib/site.ts) */}
             <ContactCard
               title="Horário de atendimento"
-              value="Segunda a sexta, das 8h às 17h"
-              description="Mensagens fora desse horário são respondidas no próximo dia útil."
+              value={HOURS_DISPLAY}
+              description="Fora desse horário, a gente responde no próximo dia útil."
               icon={<Clock className="size-6" />}
               delay={0.3}
             />
@@ -86,20 +116,20 @@ export default function ContatoPage() {
           <div className="flex flex-col gap-2 text-center sm:text-left">
             <h2
               id="onde-estamos"
-              className="text-3xl font-bold text-pituca-primary"
+              className="font-heading text-3xl font-bold text-pituca-primary"
             >
               Onde estamos
             </h2>
             <p className="text-lg text-pituca-tertiary dark:text-pituca-background-white/75">
-              Estamos no Ipiranga, em São Paulo/SP — o mesmo bairro desde 1970.
+              No Ipiranga, em São Paulo — o mesmo bairro desde 1970.
             </p>
           </div>
 
           <div className="grid gap-6 lg:grid-cols-3">
             <ContactCard
               title="Endereço"
-              value="Ipiranga — São Paulo/SP"
-              description="Toque para abrir a rota no Google Maps."
+              value={ADDRESS_DISPLAY}
+              description="Toque e abra a rota no Google Maps."
               icon={<MapPin className="size-6" />}
               href={MAPS_URL}
               external
