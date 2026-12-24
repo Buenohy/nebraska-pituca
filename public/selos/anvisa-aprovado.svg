@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img">
+  <!-- Selo genérico desenhado pela Pituca (NÃO é o logotipo oficial da Anvisa). -->
+  <title>Aprovado pela Anvisa</title>
+  <circle cx="60" cy="60" r="58" fill="#143F8C"/>
+  <circle cx="60" cy="60" r="54" fill="none" stroke="#5BC5F2" stroke-width="1.6" stroke-dasharray="2.4 3.4"/>
+  <circle cx="60" cy="60" r="49" fill="#EAF6FE"/>
+  <path id="arcoTopoA" d="M 22,75 A 41,41 0 1 1 98,75" fill="none"/>
+  <text font-family="'Fredoka','Nunito Sans',system-ui,sans-serif" font-size="10.5" font-weight="600" letter-spacing="1.4" fill="#143F8C">
+    <textPath href="#arcoTopoA" startOffset="50%" text-anchor="middle">APROVADO · ANVISA</textPath>
+  </text>
+  <path d="M 44,64 L 56,76 L 78,52" fill="none" stroke="#2E7FD8" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#FFC31F">
+    <circle cx="46" cy="92" r="2.4"/>
+    <circle cx="60" cy="95" r="3"/>
+    <circle cx="74" cy="92" r="2.4"/>
+  </g>
+</svg>

@@ -1,10 +1,14 @@
 import type { MetadataRoute } from 'next';
+import { SITE_URL } from '@/lib/site';
 
 // Necessário para o export estático (output: 'export'): força a
 // pré-renderização deste Route Handler especial em /sitemap.xml.
 export const dynamic = 'force-static';
 
-const BASE_URL = 'https://pituca.com.br'; // TODO: confirmar domínio
+// Data fixa de release: estável entre builds (new Date() mudaria o
+// sitemap a cada build sem o conteúdo ter mudado).
+// Atualize ao publicar uma mudança real de conteúdo.
+const LAST_MODIFIED = new Date('2026-12-24');
 
 type Route = {
   path: string;
@@ -22,11 +26,9 @@ const ROUTES: Route[] = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
-
   return ROUTES.map(({ path, priority, changeFrequency }) => ({
-    url: `${BASE_URL}${path}`,
-    lastModified,
+    url: `${SITE_URL}${path}`,
+    lastModified: LAST_MODIFIED,
     changeFrequency,
     priority,
   }));

@@ -1,33 +1,42 @@
 import type { Metadata, Viewport } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
+import { Fredoka, Nunito_Sans } from 'next/font/google';
 import './globals.css';
+import { AnnouncementBar } from '@/components/AnnouncementBar';
 import { Navbar } from '@/components/Navbar';
 import { ThemeProvider } from '@/components/theme-provider';
 import Footer from '@/components/Footer';
+import { SITE_NAME, SITE_URL } from '@/lib/site';
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
+// Display da marca: Fredoka variável (títulos), ar alegre sem perder o premium.
+const fredoka = Fredoka({
+  variable: '--font-fredoka',
   subsets: ['latin'],
+  display: 'swap',
 });
 
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
+// Corpo de texto: Nunito Sans variável (humanista, ótima leitura em pt-BR).
+const nunitoSans = Nunito_Sans({
+  variable: '--font-nunito',
   subsets: ['latin'],
+  display: 'swap',
 });
 
-const SITE_NAME = 'Pituca';
-const SITE_TITLE = 'Pituca — Mamadeiras e produtos para bebê';
+const SITE_TITLE = 'Pituca | Mamadeiras e chupetas — Coisa de criança.®';
 const SITE_DESCRIPTION =
-  'Coisa de criança. Mamadeiras, chupetas e produtos para bebê da Pituca, marca da Nebraska fabricados desde 1970 no Ipiranga, em São Paulo.';
+  'Mamadeiras, chupetas e acessórios de bebê fabricados desde 1970 no Ipiranga, em São Paulo. Livres de BPA, com certificação Inmetro e aprovação Anvisa.';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://pituca.com.br'), // TODO: confirmar domínio
+  metadataBase: new URL(SITE_URL),
   title: {
     default: SITE_TITLE,
     template: '%s | Pituca',
   },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
+  alternates: {
+    // Relativo: cada página resolve o canonical para a própria URL.
+    canonical: './',
+  },
   openGraph: {
     type: 'website',
     locale: 'pt_BR',
@@ -37,10 +46,11 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
     images: [
       {
-        url: '/og-pituca.png',
+        // JPEG: o PNG original tinha 660 KB e o WhatsApp ignora og:image pesada.
+        url: '/og-pituca.jpg',
         width: 1200,
         height: 630,
-        alt: 'Logo Pituca — Coisa de criança.',
+        alt: 'Logo Pituca — Coisa de criança.®',
       },
     ],
   },
@@ -48,12 +58,10 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: ['/og-pituca.png'],
+    images: ['/og-pituca.jpg'],
   },
-  // O favicon vem do arquivo app/icon.png (convenção do App Router).
-  icons: {
-    apple: '/pituca-logo.png',
-  },
+  // Favicon e apple-touch-icon vêm de app/icon.png e app/apple-icon.png
+  // (convenção do App Router) — sem referência manual ao PNG grande.
 };
 
 export const viewport: Viewport = {
@@ -68,7 +76,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
     <html
       lang="pt-BR"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${fredoka.variable} ${nunitoSans.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <ThemeProvider
@@ -77,6 +85,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
           enableSystem
           disableTransitionOnChange
         >
+          <AnnouncementBar />
           <Navbar />
           <main className="flex-1 flex flex-col">{children}</main>
           <Footer />

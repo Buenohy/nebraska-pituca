@@ -64,7 +64,9 @@ export function Navbar({ className }: { className?: string }) {
   }, [open]);
 
   return (
-    <header className={cn('fixed inset-x-0 top-0 z-50', className)}>
+    // top-9 = logo abaixo da AnnouncementBar (h-9); total do cabeçalho
+    // fixo = --pituca-header-h (globals.css).
+    <header className={cn('fixed inset-x-0 top-9 z-50', className)}>
       <div className="border-b border-pituca-primary/10 bg-pituca-white/80 backdrop-blur-md dark:border-border dark:bg-background/80">
         <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
           <Link
@@ -73,7 +75,7 @@ export function Navbar({ className }: { className?: string }) {
             className="shrink-0 rounded-xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
           >
             <Image
-              src="/pituca-logo.png"
+              src="/pituca-logo-4x-background.png"
               alt=""
               width={96}
               height={96}
@@ -102,7 +104,9 @@ export function Navbar({ className }: { className?: string }) {
               type="button"
               onClick={() => setOpen((value) => !value)}
               aria-expanded={open}
-              aria-controls="menu-mobile"
+              // Só aponta para o painel quando ele existe no DOM (HTML
+              // estático sem painel não deve ter id órfão).
+              aria-controls={open ? 'menu-mobile' : undefined}
               aria-label={open ? 'Fechar menu' : 'Abrir menu'}
               className="inline-flex size-10 items-center justify-center rounded-xl border border-pituca-primary/15 text-pituca-primary transition-colors outline-none hover:bg-pituca-background-white focus-visible:ring-3 focus-visible:ring-ring/50 md:hidden dark:border-border dark:text-foreground dark:hover:bg-card"
             >
@@ -125,7 +129,7 @@ export function Navbar({ className }: { className?: string }) {
             animate={{ opacity: 1, y: 0 }}
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -16 }}
             transition={{ duration: reduceMotion ? 0.15 : 0.3, ease: PITUCA_EASE }}
-            className="fixed inset-x-0 top-16 bottom-0 overflow-y-auto bg-pituca-white/95 px-4 pt-6 pb-12 backdrop-blur-xl md:hidden dark:bg-background/95"
+            className="fixed inset-x-0 top-(--pituca-header-h) bottom-0 overflow-y-auto bg-pituca-white/95 px-4 pt-6 pb-12 backdrop-blur-xl md:hidden dark:bg-background/95"
           >
             <ul className="mx-auto flex w-full max-w-7xl flex-col gap-1.5">
               {NAV_ITEMS.map((item) => (
