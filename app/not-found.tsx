@@ -4,16 +4,14 @@ import { Frown } from 'lucide-react';
 
 export default function NotFound() {
   return (
-    <div className="flex flex-col items-center justify-center flex-1 w-full min-h-[70vh] px-4 text-center bg-zinc-50 dark:bg-black">
+    <div className="flex flex-col items-center justify-center flex-1 w-full min-h-[70vh] px-4 text-center bg-background">
       <div className="flex flex-col items-center max-w-md gap-6">
         {/* Ícone ilustrativo */}
         <div className="p-4 rounded-full bg-pituca-primary/10 text-pituca-primary">
           <Frown className="w-16 h-16" />
         </div>
 
-        <h1 className="text-6xl font-ext500 font-bold text-pituca-primary">
-          404
-        </h1>
+        <h1 className="text-6xl font-bold text-pituca-primary">404</h1>
 
         <h2 className="text-2xl font-bold text-pituca-primary">
           Página não encontrada

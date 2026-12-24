@@ -7,12 +7,14 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
+        // Royal da marca em tom AA (--primary #256FC1 / dark #4D9FE6).
         default:
-          'bg-pituca-primary text-primary-foreground hover:bg-pituca-primary/80 hover:cursor-pointer',
+          'bg-primary text-primary-foreground hover:bg-primary/90 hover:cursor-pointer',
         outline:
           'border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50',
+        // Amarelo da marca com rótulo marinho (--secondary #FFC31F / #143F8C, 6,2:1).
         secondary:
-          'bg-pituca-secundary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--pituca-secundary),var(--foreground)_5%)] aria-expanded:bg-pituca-secundary aria-expanded:text-secondary-foreground',
+          'bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--secondary-foreground)_8%)] hover:cursor-pointer aria-expanded:bg-secondary aria-expanded:text-secondary-foreground',
         ghost:
           'hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50',
         destructive:

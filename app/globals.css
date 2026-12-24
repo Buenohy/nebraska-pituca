@@ -4,21 +4,31 @@
 
 @custom-variant dark (&:is(.dark *));
 
-@theme {
-  --color-pituca-background-white: #e6f2ff;
-  --color-pituca-primary: #1268a6;
-  --color-pituca-secundary: #f1bf18;
-  --color-pituca-tertiary: #606266;
-  --color-pituca-quaternary: #033775;
-  --color-pituca-white: #ffffff;
+/*
+ * Tokens da marca Pituca ("Coisa de criança.®")
+ * Paleta oficial (logo): céu #35AEEB (grad. #5BC5F2→#149CDF) · royal #2E7FD8 ·
+ * marinho #143F8C · vermelho #E23B22 · amarelo #FFC31F · fundo claro #EAF6FE.
+ * As classes utilitárias existentes (bg-pituca-primary etc.) NÃO mudam de nome:
+ * elas passam a apontar para variáveis com variante light/dark (:root / .dark).
+ */
+@theme inline {
+  --color-pituca-background-white: var(--pituca-background-white);
+  --color-pituca-primary: var(--pituca-primary);
+  --color-pituca-secundary: var(--pituca-secundary);
+  --color-pituca-tertiary: var(--pituca-tertiary);
+  --color-pituca-quaternary: var(--pituca-quaternary);
+  --color-pituca-white: var(--pituca-white);
+  --color-pituca-red: var(--pituca-red);
+  --color-pituca-sky: var(--pituca-sky);
+  --color-pituca-navy: var(--pituca-navy);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
+  --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
+  --font-heading: var(--font-geist-sans);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -58,72 +68,116 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  /* --- Marca (modo claro) --- */
+  /* primary = marinho: é cor de TÍTULO e de fundo do rodapé (texto branco 9,9:1).
+     O royal #2E7FD8 fica no tema interativo (--primary) em tom AA #256FC1. */
+  --pituca-primary: #143f8c; /* marinho — títulos/texto forte (9,0:1 sobre #EAF6FE) */
+  --pituca-secundary: #ffc31f; /* amarelo — CTA secundário (texto marinho 6,2:1) */
+  --pituca-tertiary: #56677a; /* corpo de texto (5,8:1 no branco; 5,3:1 no #EAF6FE) */
+  --pituca-quaternary: #0b2a52; /* marinho profundo — texto de apoio forte */
+  --pituca-background-white: #eaf6fe; /* fundo claro oficial */
+  --pituca-white: #ffffff; /* superfície de card (no dark vira azul profundo) */
+  --pituca-red: #e23b22; /* vermelho do logo — acento pontual */
+  --pituca-sky: #35aeeb; /* azul-céu do logo — fundos de destaque/hero */
+  --pituca-navy: #143f8c; /* marinho FIXO (não muda no dark) p/ superfícies de marca */
+  --pituca-gradient: radial-gradient(
+    120% 120% at 50% 18%,
+    #5bc5f2 0%,
+    #35aeeb 55%,
+    #149cdf 100%
+  );
+
+  /* --- Tema shadcn (modo claro) --- */
+  --background: #eaf6fe;
+  --foreground: #0b2a52;
+  --card: #ffffff;
+  --card-foreground: #0b2a52;
+  --popover: #ffffff;
+  --popover-foreground: #0b2a52;
+  /* royal interativo: #2E7FD8 do logo escurecido p/ AA com rótulo branco (5,1:1) */
+  --primary: #256fc1;
+  --primary-foreground: #ffffff;
+  --secondary: #ffc31f;
+  --secondary-foreground: #143f8c;
+  --muted: #dcebf7;
+  --muted-foreground: #56677a;
+  --accent: #d7eefc;
+  --accent-foreground: #143f8c;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
+  --border: #c3dcf0;
+  --input: #c3dcf0;
+  --ring: #2e7fd8;
+  --chart-1: #2e7fd8;
+  --chart-2: #ffc31f;
+  --chart-3: #35aeeb;
+  --chart-4: #e23b22;
+  --chart-5: #143f8c;
   --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0b2a52;
+  --sidebar-primary: #256fc1;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #d7eefc;
+  --sidebar-accent-foreground: #143f8c;
+  --sidebar-border: #c3dcf0;
+  --sidebar-ring: #2e7fd8;
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  /* --- Marca (modo noturno: marinho profundo, nunca preto puro) --- */
+  --pituca-primary: #8fc6f2; /* royal claro — títulos legíveis no marinho (7,9:1) */
+  --pituca-secundary: #ffc31f; /* amarelo segue vibrante (8,9:1 como texto no fundo) */
+  --pituca-tertiary: #a8bad0; /* corpo mais claro (7,2:1 no fundo; 6,2:1 no card) */
+  --pituca-quaternary: #c6e3f9; /* apoio claro (10,6:1) */
+  --pituca-background-white: #0f3161; /* seções: azul profundo suave */
+  --pituca-white: #123468; /* cards: azul profundo elevado */
+  --pituca-red: #f4705b; /* vermelho aquecido p/ AA como texto (5,0:1) */
+  --pituca-sky: #35aeeb; /* céu segue vibrante (5,7:1 sobre o fundo) */
+  --pituca-navy: #143f8c;
+  --pituca-gradient: radial-gradient(
+    120% 120% at 50% 18%,
+    #1b4e8f 0%,
+    #123a73 55%,
+    #0b2a52 100%
+  );
+
+  /* --- Tema shadcn (modo noturno) --- */
+  --background: #0b2a52;
+  --foreground: #eaf4fe;
+  --card: #123468;
+  --card-foreground: #eaf4fe;
+  --popover: #123468;
+  --popover-foreground: #eaf4fe;
+  --primary: #4d9fe6; /* royal claro; rótulo marinho profundo (5,1:1) */
+  --primary-foreground: #0b2a52;
+  --secondary: #ffc31f;
+  --secondary-foreground: #143f8c;
+  --muted: #1a4075;
+  --muted-foreground: #9db4cf;
+  --accent: #1a4075;
+  --accent-foreground: #c6e3f9;
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --border: oklch(1 0 0 / 14%);
+  --input: oklch(1 0 0 / 18%);
+  --ring: #5aa7e8;
+  --chart-1: #5aa7e8;
+  --chart-2: #ffc31f;
+  --chart-3: #5bc5f2;
+  --chart-4: #f4705b;
+  --chart-5: #8fc6f2;
+  --sidebar: #123468;
+  --sidebar-foreground: #eaf4fe;
+  --sidebar-primary: #4d9fe6;
+  --sidebar-primary-foreground: #0b2a52;
+  --sidebar-accent: #1a4075;
+  --sidebar-accent-foreground: #c6e3f9;
+  --sidebar-border: oklch(1 0 0 / 14%);
+  --sidebar-ring: #5aa7e8;
+}
+
+/* Gradiente radial da marca (céu no claro, marinho no escuro). */
+@utility bg-pituca-gradient {
+  background-image: var(--pituca-gradient);
 }
 
 @layer base {
