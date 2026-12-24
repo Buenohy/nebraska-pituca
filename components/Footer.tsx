@@ -45,7 +45,7 @@ const CONTACT_INFO = [
 
 export default function Footer() {
   return (
-    <footer className="flex flex-col bg-pituca-primary p-7 w-full h-fit">
+    <footer className="flex flex-col bg-pituca-navy p-7 w-full h-fit">
       <div className="flex flex-col md:flex-row gap-8 md:gap-12 items-center justify-between">
         {/* Logo */}
         <div>
