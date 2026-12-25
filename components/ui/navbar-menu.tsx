@@ -27,7 +27,7 @@ export function NavbarLink({
       aria-current={active ? 'page' : undefined}
       className={cn(
         'relative rounded-lg px-3 py-2 text-sm transition-colors outline-none',
-        'focus-visible:ring-3 focus-visible:ring-ring/50',
+        'focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
         active
           ? 'font-semibold text-pituca-primary dark:text-foreground'
           : 'font-medium text-pituca-quaternary hover:text-pituca-primary dark:text-foreground/70 dark:hover:text-foreground',
@@ -66,7 +66,7 @@ export function MobileNavLink({
       aria-current={active ? 'page' : undefined}
       className={cn(
         'flex items-center justify-between rounded-2xl px-5 py-4 text-2xl font-semibold transition-colors outline-none',
-        'focus-visible:ring-3 focus-visible:ring-ring/50',
+        'focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
         active
           ? 'bg-pituca-background-white text-pituca-primary dark:bg-card dark:text-foreground'
           : 'text-pituca-quaternary hover:bg-pituca-background-white/60 dark:text-foreground/80 dark:hover:bg-card/60',

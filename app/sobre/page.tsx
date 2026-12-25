@@ -1,13 +1,15 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import Link from 'next/link';
 import { Check, Eye, HeartHandshake, Target } from 'lucide-react';
+import { ButtonDefault } from '@/components/ButtonDefault';
 
-const PAGE_TITLE = 'Sobre | Pituca';
+const PAGE_TITLE = 'Sobre a Pituca — fábrica brasileira desde 1970';
 const PAGE_DESCRIPTION =
   'Desde 1970 no Ipiranga, em São Paulo, a Pituca — marca da Nebraska — fabrica mamadeiras e chupetas com segurança de indústria e carinho de família.';
 
 export const metadata: Metadata = {
-  title: 'Sobre',
+  title: { absolute: PAGE_TITLE },
   description: PAGE_DESCRIPTION,
   openGraph: {
     type: 'website',
@@ -134,7 +136,7 @@ export default function SobrePage() {
       <section className="relative w-full overflow-hidden">
         <div
           aria-hidden
-          className="absolute inset-0 -z-10 bg-gradient-to-b from-[#5BC5F2]/25 via-[#5BC5F2]/5 to-transparent dark:from-[#149CDF]/15 dark:via-transparent"
+          className="absolute inset-0 -z-10 bg-linear-to-b from-[#5BC5F2]/25 via-[#5BC5F2]/5 to-transparent dark:from-[#149CDF]/15 dark:via-transparent"
         />
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
           <div className="absolute -top-20 -right-24 size-64 rounded-full bg-[#5BC5F2]/20 blur-3xl" />
@@ -144,7 +146,7 @@ export default function SobrePage() {
           <p className="rounded-full border border-pituca-primary/15 bg-pituca-white/70 px-4 py-1.5 text-sm font-medium text-pituca-quaternary backdrop-blur-sm dark:border-border dark:bg-card/70 dark:text-foreground/80">
             Coisa de criança.<sup>®</sup> desde 1970
           </p>
-          <h1 className="font-heading text-4xl font-bold text-pituca-primary sm:text-5xl dark:text-foreground">
+          <h1 className="font-heading text-4xl text-pituca-primary sm:text-5xl dark:text-foreground">
             Quem faz a Pituca
           </h1>
           <p className="text-lg text-pituca-tertiary dark:text-muted-foreground">
@@ -157,7 +159,7 @@ export default function SobrePage() {
         </div>
       </section>
 
-      <div className="flex w-full max-w-7xl flex-col items-center gap-20 px-6 py-12 sm:px-12 lg:px-16">
+      <div className="flex w-full max-w-7xl flex-col items-center gap-20 px-6 pt-12 pb-24 sm:px-12 lg:px-16">
         {/* História: mini-linha do tempo */}
         <section
           aria-labelledby="historia-titulo"
@@ -174,7 +176,7 @@ export default function SobrePage() {
           <div className="flex flex-col gap-8">
             <h2
               id="historia-titulo"
-              className="font-heading text-3xl font-bold text-pituca-primary sm:text-4xl dark:text-foreground"
+              className="font-heading text-3xl text-pituca-primary sm:text-4xl dark:text-foreground"
             >
               Desde 1970, no mesmo bairro, no mesmo ofício
             </h2>
@@ -213,7 +215,7 @@ export default function SobrePage() {
 
         {/* Missão / Visão / Valores */}
         <section className="flex w-full flex-col items-center gap-10">
-          <h2 className="text-center font-heading text-3xl font-bold text-pituca-primary sm:text-4xl dark:text-foreground">
+          <h2 className="text-center font-heading text-3xl text-pituca-primary sm:text-4xl dark:text-foreground">
             No que acreditamos
           </h2>
           <div className="grid w-full grid-cols-1 gap-6 md:grid-cols-3">
@@ -228,12 +230,37 @@ export default function SobrePage() {
                     className="size-6 text-pituca-secundary"
                   />
                 </span>
-                <h3 className="font-heading text-2xl font-bold text-pituca-primary dark:text-foreground">
+                <h3 className="font-heading text-2xl text-pituca-primary dark:text-foreground">
                   {item.title}
                 </h3>
                 {item.content}
               </div>
             ))}
+          </div>
+        </section>
+
+        {/* Fecho: par de CTAs da home */}
+        <section
+          aria-label="Próximo passo"
+          className="flex w-full flex-col items-center gap-6 text-center"
+        >
+          <p className="max-w-2xl text-lg text-pituca-tertiary dark:text-muted-foreground">
+            Conheça de perto o que a gente fabrica — ou chame a gente para
+            conversar.
+          </p>
+          <div className="flex flex-wrap justify-center gap-4">
+            <ButtonDefault
+              text="Ver produtos"
+              variant="default"
+              className="h-12 rounded-xl px-6 text-base"
+              render={<Link href="/produtos" />}
+            />
+            <ButtonDefault
+              text="Falar com a gente"
+              variant="secondary"
+              className="h-12 rounded-xl px-6 text-base"
+              render={<Link href="/contato" />}
+            />
           </div>
         </section>
       </div>

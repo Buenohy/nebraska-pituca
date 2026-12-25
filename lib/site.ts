@@ -26,6 +26,14 @@ export const INSTAGRAM_URL = 'https://www.instagram.com/pitucababy/';
 /** Página do Facebook. null = o link não aparece no site. */
 export const FACEBOOK_URL: string | null = null; // TODO: preencher quando o cliente passar a URL da página
 
+/** Mensagem pré-preenchida dos CTAs de revenda (footer, FAQ, contato). */
+export const REVENDA_MESSAGE =
+  'Olá! Tenho interesse em revender os produtos Pituca.';
+
+/** Mensagem pré-preenchida genérica dos links de atendimento do site. */
+export const DUVIDA_MESSAGE =
+  'Olá! Vim pelo site da Pituca e quero tirar uma dúvida.';
+
 /** Link wa.me com mensagem pré-preenchida (urlencoded). */
 export function whatsappLink(message?: string): string {
   if (!message) return WHATSAPP_URL;

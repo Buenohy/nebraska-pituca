@@ -10,14 +10,21 @@ import {
 } from '@/components/ui/accordion';
 import ContactCard from '@/components/ContactCard';
 import { IDADE_CHIPS, type Idade } from '@/lib/products';
-import { EMAIL, WHATSAPP_URL } from '@/lib/site';
+import {
+  DUVIDA_MESSAGE,
+  EMAIL,
+  PHONE_DISPLAY,
+  REVENDA_MESSAGE,
+  whatsappLink,
+} from '@/lib/site';
+import { TEXT_LINK_CLASSES } from '@/lib/utils';
 
-const PAGE_TITLE = 'Perguntas frequentes | Pituca';
+const PAGE_TITLE = 'Perguntas frequentes sobre mamadeiras e chupetas | Pituca';
 const PAGE_DESCRIPTION =
   'Esterilização, troca de bicos, BPA, selo do Inmetro, onde comprar e revenda: as respostas da Pituca para as dúvidas mais comuns de mães, pais e lojistas.';
 
 export const metadata: Metadata = {
-  title: 'Perguntas frequentes',
+  title: 'Perguntas frequentes sobre mamadeiras e chupetas',
   description: PAGE_DESCRIPTION,
   openGraph: {
     type: 'website',
@@ -92,7 +99,10 @@ const FAQ_ITEMS: FaqItem[] = [
     question: 'Tenho uma loja. Como faço para revender Pituca?',
     answer:
       'Vendemos no atacado para lojistas e distribuidores de todo o Brasil — é assim desde 1970. Chame o nosso time comercial no WhatsApp para conhecer o catálogo, os preços e as condições de revenda.',
-    cta: { label: 'Falar com o comercial no WhatsApp', href: WHATSAPP_URL },
+    cta: {
+      label: 'Falar com o comercial no WhatsApp',
+      href: whatsappLink(REVENDA_MESSAGE),
+    },
   },
   {
     value: 'troca-defeito',
@@ -160,7 +170,7 @@ const faqJsonLd = {
 
 export default function FaqPage() {
   return (
-    <div className="relative flex w-full flex-col items-center overflow-hidden bg-gradient-to-b from-pituca-background-white via-transparent to-transparent dark:from-pituca-quaternary/15">
+    <div className="relative flex w-full flex-col items-center overflow-hidden bg-linear-to-b from-pituca-background-white via-transparent to-transparent dark:from-pituca-quaternary/15">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -177,10 +187,10 @@ export default function FaqPage() {
 
       <div className="relative flex w-full max-w-7xl flex-col gap-12 px-6 py-8 pb-24 sm:px-12 lg:px-16">
         <header className="mt-20 flex flex-col items-center gap-4 text-center motion-safe:animate-in motion-safe:fill-mode-backwards motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-700">
-          <h1 className="font-heading text-4xl font-bold text-pituca-primary sm:text-5xl">
+          <h1 className="font-heading text-4xl text-pituca-primary sm:text-5xl">
             Perguntas frequentes
           </h1>
-          <p className="max-w-2xl text-lg text-pituca-tertiary dark:text-pituca-background-white/75">
+          <p className="max-w-2xl text-lg text-pituca-tertiary">
             As dúvidas mais comuns de quem cuida de um bebê com a Pituca por
             perto — respondidas sem rodeios. Não achou a sua? Fale com a gente
             no fim da página.
@@ -195,11 +205,11 @@ export default function FaqPage() {
           <div className="flex flex-col gap-2 text-center">
             <h2
               id="guia-idades"
-              className="font-heading text-2xl font-bold text-pituca-primary sm:text-3xl"
+              className="scroll-mt-28 font-heading text-2xl text-pituca-primary sm:text-3xl"
             >
               Guia rápido: bicos e chupetas por idade
             </h2>
-            <p className="mx-auto max-w-2xl text-pituca-tertiary dark:text-pituca-background-white/75">
+            <p className="mx-auto max-w-2xl text-pituca-tertiary">
               Um ponto de partida para escolher o item da fase certa. Cada
               bebê tem o próprio ritmo — na dúvida, fale com o pediatra.
             </p>
@@ -209,7 +219,7 @@ export default function FaqPage() {
             {GUIA_IDADES.map((faixa, index) => (
               <li
                 key={faixa.idade}
-                className="flex flex-col gap-4 rounded-4xl border border-pituca-primary/10 bg-pituca-white p-6 shadow-lg shadow-pituca-primary/10 motion-safe:animate-in motion-safe:fill-mode-backwards motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-700 sm:p-7 dark:border-pituca-primary/25 dark:bg-pituca-quaternary/20"
+                className="flex flex-col gap-4 rounded-4xl border border-pituca-primary/10 bg-pituca-white p-6 shadow-lg shadow-pituca-primary/10 motion-safe:animate-in motion-safe:fill-mode-backwards motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-700 sm:p-7 dark:border-border dark:bg-card"
                 style={{ animationDelay: `${index * 100}ms` }}
               >
                 <h3>
@@ -221,26 +231,26 @@ export default function FaqPage() {
                 </h3>
                 <dl className="flex flex-col gap-3">
                   <div>
-                    <dt className="text-xs font-bold uppercase tracking-wide text-pituca-primary">
+                    <dt className="text-xs font-semibold uppercase tracking-wide text-pituca-primary">
                       Fluxo do bico
                     </dt>
-                    <dd className="mt-1 text-sm leading-relaxed text-pituca-tertiary dark:text-pituca-background-white/75">
+                    <dd className="mt-1 text-sm leading-relaxed text-pituca-tertiary">
                       {faixa.bico}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-xs font-bold uppercase tracking-wide text-pituca-primary">
+                    <dt className="text-xs font-semibold uppercase tracking-wide text-pituca-primary">
                       Chupeta
                     </dt>
-                    <dd className="mt-1 text-sm leading-relaxed text-pituca-tertiary dark:text-pituca-background-white/75">
+                    <dd className="mt-1 text-sm leading-relaxed text-pituca-tertiary">
                       {faixa.chupeta}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-xs font-bold uppercase tracking-wide text-pituca-primary">
+                    <dt className="text-xs font-semibold uppercase tracking-wide text-pituca-primary">
                       Dica de troca
                     </dt>
-                    <dd className="mt-1 text-sm leading-relaxed text-pituca-tertiary dark:text-pituca-background-white/75">
+                    <dd className="mt-1 text-sm leading-relaxed text-pituca-tertiary">
                       {faixa.troca}
                     </dd>
                   </div>
@@ -270,7 +280,7 @@ export default function FaqPage() {
                       href={item.cta.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-4 inline-flex items-center gap-2 rounded-full bg-pituca-secundary px-5 py-2.5 text-sm font-bold text-pituca-navy transition-colors hover:bg-pituca-secundary/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pituca-primary"
+                      className="mt-4 inline-flex items-center gap-2 rounded-full bg-pituca-secundary px-5 py-2.5 text-sm font-bold text-pituca-navy transition-colors outline-none hover:bg-[color-mix(in_oklch,var(--secondary),var(--secondary-foreground)_8%)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                     >
                       <FaWhatsapp aria-hidden="true" className="size-4" />
                       {item.cta.label}
@@ -289,11 +299,11 @@ export default function FaqPage() {
           <div className="flex flex-col gap-2 text-center">
             <h2
               id="faq-cta"
-              className="font-heading text-3xl font-bold text-pituca-primary"
+              className="font-heading text-3xl text-pituca-primary sm:text-4xl"
             >
               Ainda tem dúvidas?
             </h2>
-            <p className="text-lg text-pituca-tertiary dark:text-pituca-background-white/75">
+            <p className="text-lg text-pituca-tertiary">
               Fale direto com quem entende do assunto — sem robô e sem
               formulário.
             </p>
@@ -303,10 +313,10 @@ export default function FaqPage() {
             <ContactCard
               highlight
               title="WhatsApp"
-              value="(11) 4506-9199"
+              value={PHONE_DISPLAY}
               description="A resposta mais rápida, em horário comercial."
-              icon={<FaWhatsapp className="size-6" />}
-              href={WHATSAPP_URL}
+              icon={<FaWhatsapp className="size-7" />}
+              href={whatsappLink(DUVIDA_MESSAGE)}
               external
             />
             <ContactCard
@@ -320,10 +330,7 @@ export default function FaqPage() {
           </div>
 
           <p className="text-center">
-            <Link
-              href="/contato"
-              className="font-semibold text-pituca-primary underline-offset-4 transition-colors hover:text-pituca-quaternary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pituca-primary dark:hover:text-pituca-background-white"
-            >
+            <Link href="/contato" className={TEXT_LINK_CLASSES}>
               Ver todos os canais de atendimento →
             </Link>
           </p>

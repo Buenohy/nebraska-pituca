@@ -3,8 +3,7 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
-import { cn } from 'cn';
-import { PITUCA_EASE } from '@/lib/utils';
+import { cn, PITUCA_EASE } from '@/lib/utils';
 
 type ContactCardProps = {
   /** Nome do canal (ex.: "WhatsApp"). Vira o nome acessível do link. */
@@ -50,7 +49,7 @@ export default function ContactCard({
         href && 'hover:-translate-y-1 motion-reduce:hover:translate-y-0',
         highlight
           ? 'border-pituca-secundary bg-pituca-secundary shadow-xl shadow-pituca-secundary/30 hover:shadow-pituca-secundary/40'
-          : 'border-pituca-primary/10 bg-pituca-white shadow-lg shadow-pituca-primary/10 hover:shadow-xl hover:shadow-pituca-primary/15 dark:border-pituca-primary/25 dark:bg-pituca-quaternary/20',
+          : 'border-pituca-primary/10 bg-pituca-white shadow-lg shadow-pituca-primary/10 hover:shadow-xl hover:shadow-pituca-primary/15 dark:border-border dark:bg-card',
         className,
       )}
     >
@@ -72,10 +71,8 @@ export default function ContactCard({
       <div className="flex min-w-0 flex-col gap-1">
         <h3
           className={cn(
-            'text-lg font-bold sm:text-xl',
-            highlight
-              ? 'text-pituca-navy'
-              : 'text-pituca-quaternary dark:text-pituca-background-white',
+            'text-lg sm:text-xl',
+            highlight ? 'text-pituca-navy' : 'text-pituca-quaternary',
           )}
         >
           {href ? (
@@ -84,7 +81,7 @@ export default function ContactCard({
               {...(external
                 ? { target: '_blank', rel: 'noopener noreferrer' }
                 : {})}
-              className="outline-none after:absolute after:inset-0 after:rounded-4xl after:content-[''] focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-pituca-primary"
+              className="outline-none after:absolute after:inset-0 after:rounded-4xl after:content-[''] focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-offset-2"
             >
               {title}
             </a>
@@ -108,9 +105,7 @@ export default function ContactCard({
           <p
             className={cn(
               'text-sm leading-relaxed',
-              highlight
-                ? 'text-pituca-navy/90'
-                : 'text-pituca-tertiary dark:text-pituca-background-white/70',
+              highlight ? 'text-pituca-navy/90' : 'text-pituca-tertiary',
             )}
           >
             {description}

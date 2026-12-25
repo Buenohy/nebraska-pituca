@@ -3,8 +3,8 @@
 import Image from 'next/image';
 import { motion, useReducedMotion } from 'motion/react';
 import { Sparkles, Star } from 'lucide-react';
-import { FaWhatsapp } from 'react-icons/fa6';
-import { IDADE_CHIPS, whatsappLink, type Product } from '@/lib/products';
+import { FaWhatsapp } from 'react-icons/fa';
+import { IDADE_CHIPS, whatsappProductLink, type Product } from '@/lib/products';
 import { PITUCA_EASE } from '@/lib/utils';
 
 /**
@@ -52,7 +52,7 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
         delay: (index % 3) * 0.1,
       }}
       whileHover={reduceMotion ? undefined : { y: -6 }}
-      className="group relative flex h-full flex-col overflow-hidden rounded-4xl bg-pituca-white shadow-[0_8px_30px_rgba(20,156,223,0.12)] transition-shadow duration-300 hover:shadow-[0_18px_44px_rgba(20,156,223,0.22)]"
+      className="group relative flex h-full flex-col overflow-hidden rounded-4xl bg-pituca-white shadow-lg shadow-pituca-sky/10 transition-shadow duration-300 hover:shadow-xl hover:shadow-pituca-sky/20"
     >
       {badge && (
         <span
@@ -105,21 +105,21 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
       </div>
 
       <div className="flex flex-1 flex-col gap-2 p-6 pt-4">
-        <p className="text-xs font-bold uppercase tracking-wide text-pituca-primary">
+        <p className="text-xs font-semibold uppercase tracking-wide text-pituca-primary">
           {product.categoria}
         </p>
-        <h3 className="font-heading text-lg font-bold leading-snug text-pituca-quaternary">
+        <h3 className="font-heading text-lg leading-snug text-pituca-quaternary">
           {product.nome}
         </h3>
         <p className="flex-1 text-sm leading-relaxed text-pituca-tertiary">
           {product.descricao}
         </p>
         <a
-          href={whatsappLink(product.nome)}
+          href={whatsappProductLink(product.nome)}
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Pedir ${product.nome} pelo WhatsApp (abre em nova aba)`}
-          className="mt-3 inline-flex items-center justify-center gap-2 rounded-full bg-pituca-secundary px-5 py-3 text-sm font-bold text-pituca-navy transition-[filter] duration-300 hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pituca-primary"
+          className="mt-3 inline-flex items-center justify-center gap-2 rounded-full bg-pituca-secundary px-5 py-3 text-sm font-bold text-pituca-navy transition-colors duration-300 outline-none hover:bg-[color-mix(in_oklch,var(--secondary),var(--secondary-foreground)_8%)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         >
           <FaWhatsapp className="size-4" aria-hidden="true" />
           Pedir pelo WhatsApp

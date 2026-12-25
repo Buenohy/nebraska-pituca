@@ -1,16 +1,18 @@
 import type { Metadata } from 'next';
-import { Clock, Mail, MapPin, Phone } from 'lucide-react';
+import { Clock, Mail, MapPin, Phone, Store } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 import ContactCard from '@/components/ContactCard';
 import {
   ADDRESS_DISPLAY,
+  DUVIDA_MESSAGE,
   EMAIL,
   HOURS_DISPLAY,
   MAPS_EMBED_URL,
   MAPS_URL,
   PHONE_DISPLAY,
   PHONE_TEL,
-  WHATSAPP_URL,
+  REVENDA_MESSAGE,
+  whatsappLink,
 } from '@/lib/site';
 
 const PAGE_TITLE = 'Contato | Pituca';
@@ -46,7 +48,7 @@ export const metadata: Metadata = {
 
 export default function ContatoPage() {
   return (
-    <div className="relative flex w-full flex-col items-center overflow-hidden bg-gradient-to-b from-pituca-background-white via-transparent to-transparent dark:from-pituca-quaternary/15">
+    <div className="relative flex w-full flex-col items-center overflow-hidden bg-linear-to-b from-pituca-background-white via-transparent to-transparent dark:from-pituca-quaternary/15">
       {/* Bolhas decorativas */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="absolute -top-24 -left-24 size-72 rounded-full bg-pituca-primary/10 blur-3xl" />
@@ -56,10 +58,10 @@ export default function ContatoPage() {
 
       <div className="relative flex w-full max-w-7xl flex-col gap-12 px-6 py-8 pb-24 sm:px-12 lg:px-16">
         <header className="mt-20 flex flex-col items-center gap-4 text-center motion-safe:animate-in motion-safe:fill-mode-backwards motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-700">
-          <h1 className="font-heading text-4xl font-bold text-pituca-primary sm:text-5xl">
+          <h1 className="font-heading text-4xl text-pituca-primary sm:text-5xl">
             Fale com a gente
           </h1>
-          <p className="max-w-2xl text-lg text-pituca-tertiary dark:text-pituca-background-white/75">
+          <p className="max-w-2xl text-lg text-pituca-tertiary">
             Sem formulário e sem espera no menu: escolha um canal e fale
             direto com a equipe Pituca.
           </p>
@@ -80,11 +82,11 @@ export default function ContatoPage() {
             value={PHONE_DISPLAY}
             description="O caminho mais rápido: chame a gente e receba resposta em horário comercial."
             icon={<FaWhatsapp className="size-7" />}
-            href={WHATSAPP_URL}
+            href={whatsappLink(DUVIDA_MESSAGE)}
             external
           />
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-6 sm:grid-cols-2">
             <ContactCard
               title="Telefone"
               value={PHONE_DISPLAY}
@@ -109,6 +111,15 @@ export default function ContatoPage() {
               icon={<Clock className="size-6" />}
               delay={0.3}
             />
+            <ContactCard
+              title="Revenda e atacado"
+              value="Fale com o comercial"
+              description="Vendemos no atacado para lojistas e distribuidores de todo o Brasil — é assim desde 1970."
+              icon={<Store className="size-6" />}
+              href={whatsappLink(REVENDA_MESSAGE)}
+              external
+              delay={0.4}
+            />
           </div>
         </section>
 
@@ -116,11 +127,11 @@ export default function ContatoPage() {
           <div className="flex flex-col gap-2 text-center sm:text-left">
             <h2
               id="onde-estamos"
-              className="font-heading text-3xl font-bold text-pituca-primary"
+              className="font-heading text-3xl text-pituca-primary sm:text-4xl"
             >
               Onde estamos
             </h2>
-            <p className="text-lg text-pituca-tertiary dark:text-pituca-background-white/75">
+            <p className="text-lg text-pituca-tertiary">
               No Ipiranga, em São Paulo — o mesmo bairro desde 1970.
             </p>
           </div>

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 
 import { ProductCard } from '@/components/ProductCard';
 import {
@@ -6,15 +7,15 @@ import {
   categoriaId,
   categoriaIntros,
   getProductsByCategoria,
-  whatsappLink,
+  whatsappProductLink,
 } from '@/lib/products';
 
-const PAGE_TITLE = 'Produtos | Pituca';
+const PAGE_TITLE = 'Produtos: mamadeiras, chupetas e mordedores | Pituca';
 const PAGE_DESCRIPTION =
-  'Catálogo Pituca: mamadeiras, chupetas, mordedores, copos, pratos e acessórios para cada fase do bebê. Fabricação própria desde 1970 — peça pelo WhatsApp.';
+  'Catálogo Pituca: mamadeiras, chupetas, bicos de mamadeira, mordedores, copos e pratos para cada fase do bebê. Fabricação desde 1970 — peça pelo WhatsApp.';
 
 export const metadata: Metadata = {
-  title: 'Produtos',
+  title: 'Produtos: mamadeiras, chupetas e mordedores',
   description: PAGE_DESCRIPTION,
   openGraph: {
     type: 'website',
@@ -57,10 +58,10 @@ export default function ProdutosPage() {
           {/* Texto em marinho profundo FIXO: o fundo céu não muda no tema
               escuro e #0B2A52 mantém AA (≥4,7:1) em todo o gradiente. */}
           <div className="relative">
-            <p className="text-sm font-bold uppercase tracking-widest text-[#0B2A52]">
+            <p className="text-sm font-semibold uppercase tracking-widest text-[#0B2A52]">
               Coisa de criança.®
             </p>
-            <h1 className="mt-3 font-heading text-4xl font-bold text-[#0B2A52] sm:text-5xl">
+            <h1 className="mt-3 font-heading text-4xl text-[#0B2A52] sm:text-5xl">
               O que a gente fabrica
             </h1>
             <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-[#0B2A52]">
@@ -77,18 +78,28 @@ export default function ProdutosPage() {
                 <a
                   key={categoria}
                   href={`#${categoriaId(categoria)}`}
-                  className="rounded-full bg-pituca-white px-5 py-2.5 text-sm font-bold text-pituca-quaternary shadow-sm transition-colors duration-300 hover:bg-pituca-background-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pituca-white"
+                  className="rounded-full bg-pituca-white px-5 py-3 text-sm font-bold text-pituca-quaternary shadow-sm transition-colors duration-300 outline-none hover:bg-pituca-background-white focus-visible:ring-2 focus-visible:ring-[#0B2A52] focus-visible:ring-offset-2"
                 >
                   {categoria}
                 </a>
               ))}
             </nav>
+
+            {/* Ponte catálogo → guia de idades do FAQ */}
+            <p className="mt-6">
+              <Link
+                href="/faq/#guia-idades"
+                className="rounded-md text-sm font-medium text-[#0B2A52] underline underline-offset-4 transition-opacity outline-none hover:opacity-80 focus-visible:ring-2 focus-visible:ring-[#0B2A52] focus-visible:ring-offset-2"
+              >
+                Qual tamanho para a idade do bebê? Veja o guia rápido →
+              </Link>
+            </p>
           </div>
         </div>
       </section>
 
       {/* Seções por categoria */}
-      <div className="flex w-full max-w-7xl flex-col gap-16 px-6 py-8 pt-14 sm:px-12 lg:px-16">
+      <div className="flex w-full max-w-7xl flex-col gap-16 px-6 pt-14 pb-24 sm:px-12 lg:px-16">
         {categorias.map((categoria) => {
           const items = getProductsByCategoria(categoria);
           if (items.length === 0) return null;
@@ -105,7 +116,7 @@ export default function ProdutosPage() {
                 <div className="flex items-baseline gap-4">
                   <h2
                     id={`${id}-titulo`}
-                    className="font-heading text-3xl font-bold text-pituca-primary"
+                    className="font-heading text-3xl text-pituca-primary sm:text-4xl"
                   >
                     {categoria}
                   </h2>
@@ -138,7 +149,7 @@ export default function ProdutosPage() {
           aria-label="Atendimento pelo WhatsApp"
           className="rounded-4xl bg-pituca-background-white px-8 py-12 text-center sm:px-14"
         >
-          <h2 className="font-heading text-2xl font-bold text-pituca-primary sm:text-3xl">
+          <h2 className="font-heading text-2xl text-pituca-primary sm:text-3xl">
             Não encontrou o que procurava?
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-pituca-tertiary">
@@ -147,11 +158,11 @@ export default function ProdutosPage() {
             item certo para a fase do seu bebê.
           </p>
           <a
-            href={whatsappLink()}
+            href={whatsappProductLink()}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Chamar a Pituca no WhatsApp (abre em nova aba)"
-            className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-pituca-secundary px-7 py-3.5 font-bold text-pituca-navy transition-[filter] duration-300 hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pituca-primary"
+            className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-pituca-secundary px-7 py-3.5 font-bold text-pituca-navy transition-colors duration-300 outline-none hover:bg-[color-mix(in_oklch,var(--secondary),var(--secondary-foreground)_8%)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           >
             Chamar no WhatsApp
           </a>

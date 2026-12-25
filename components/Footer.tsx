@@ -2,8 +2,10 @@ import { Clock, Mail, MapPin, Phone } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { FaFacebook, FaInstagram, FaWhatsapp } from 'react-icons/fa';
+import { SELOS } from '@/lib/selos';
 import {
   ADDRESS_DISPLAY,
+  DUVIDA_MESSAGE,
   EMAIL,
   FACEBOOK_URL,
   HOURS_DISPLAY,
@@ -11,7 +13,7 @@ import {
   MAPS_URL,
   PHONE_DISPLAY,
   PHONE_TEL,
-  WHATSAPP_URL,
+  REVENDA_MESSAGE,
   whatsappLink,
 } from '@/lib/site';
 
@@ -31,17 +33,10 @@ const INSTITUCIONAL_LINKS = [
   { label: 'Contato', href: '/contato' },
 ];
 
-const SELOS = [
-  { src: '/selos/anvisa-aprovado.svg', alt: 'Selo: aprovado pela Anvisa' },
-  {
-    src: '/selos/inmetro-testado.svg',
-    alt: 'Selo: testado por laboratórios credenciados pelo Inmetro',
-  },
-  { src: '/selos/bpa-free.svg', alt: 'Selo: livre de BPA' },
-];
-
+/* Branco FIXO de propósito: o footer é navy nos 2 temas — tokens pituca-white
+   clareiam o marinho no dark (#123468) e apagariam o texto. */
 const linkClasses =
-  'rounded-md text-pituca-white/85 transition-colors outline-none hover:text-pituca-secundary focus-visible:ring-2 focus-visible:ring-pituca-secundary/70';
+  'inline-flex rounded-md py-1.5 text-white/85 transition-colors outline-none hover:text-pituca-secundary focus-visible:ring-2 focus-visible:ring-pituca-secundary focus-visible:ring-offset-2 focus-visible:ring-offset-pituca-navy';
 
 function FooterHeading({ children }: { children: React.ReactNode }) {
   return (
@@ -55,7 +50,7 @@ export default function Footer() {
   const ano = new Date().getFullYear();
 
   return (
-    <footer className="w-full bg-pituca-navy text-pituca-white">
+    <footer className="w-full bg-pituca-navy text-white">
       <div className="mx-auto w-full max-w-7xl px-6 py-14 sm:px-12 lg:px-16">
         {/* Colunas */}
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.5fr]">
@@ -64,17 +59,17 @@ export default function Footer() {
             <Link
               href="/"
               aria-label="Pituca — ir para a página inicial"
-              className="rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-pituca-secundary/70"
+              className="rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-pituca-secundary focus-visible:ring-offset-2 focus-visible:ring-offset-pituca-navy"
             >
               <Image
-                src="/pituca-logo-4x-background.png"
-                width={160}
-                height={160}
+                src="/pituca-logo-192.png"
+                width={192}
+                height={192}
                 alt="Logo Pituca"
                 className="size-24 rounded-2xl object-cover sm:size-28"
               />
             </Link>
-            <p className="font-heading text-lg font-medium text-pituca-white">
+            <p className="font-heading text-lg font-medium text-white">
               Coisa de criança.<sup className="text-[0.6em]">®</sup>
             </p>
           </div>
@@ -117,7 +112,7 @@ export default function Footer() {
                   className="size-4 shrink-0 text-pituca-secundary"
                 />
                 <a
-                  href={WHATSAPP_URL}
+                  href={whatsappLink(DUVIDA_MESSAGE)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={linkClasses}
@@ -148,7 +143,7 @@ export default function Footer() {
                   aria-hidden
                   className="size-4 shrink-0 text-pituca-secundary"
                 />
-                <span className="text-pituca-white/85">{HOURS_DISPLAY}</span>
+                <span className="text-white/85">{HOURS_DISPLAY}</span>
               </li>
               <li className="flex items-center gap-2.5">
                 <MapPin
@@ -169,23 +164,21 @@ export default function Footer() {
         </div>
 
         {/* Seja um revendedor */}
-        <div className="mt-12 flex flex-col items-start gap-4 rounded-3xl bg-pituca-white/5 p-6 ring-1 ring-pituca-white/10 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+        <div className="mt-12 flex flex-col items-start gap-4 rounded-3xl bg-white/5 p-6 ring-1 ring-white/10 sm:flex-row sm:items-center sm:justify-between sm:p-8">
           <div className="flex flex-col gap-1">
-            <h2 className="font-heading text-xl font-medium text-pituca-white">
+            <h2 className="font-heading text-xl font-medium text-white">
               Seja um revendedor
             </h2>
-            <p className="max-w-xl text-sm text-pituca-white/85 sm:text-base">
+            <p className="max-w-xl text-sm text-white/85 sm:text-base">
               Vendemos no atacado para lojistas e distribuidores de todo o
               Brasil — é assim desde 1970.
             </p>
           </div>
           <a
-            href={whatsappLink(
-              'Olá! Tenho interesse em revender os produtos Pituca.',
-            )}
+            href={whatsappLink(REVENDA_MESSAGE)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-pituca-secundary px-5 py-3 text-sm font-semibold text-pituca-navy transition-colors outline-none hover:bg-[#ffd04d] focus-visible:ring-2 focus-visible:ring-pituca-white/80"
+            className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-pituca-secundary px-5 py-3 text-sm font-semibold text-pituca-navy transition-colors outline-none hover:bg-[color-mix(in_oklch,var(--secondary),var(--secondary-foreground)_8%)] focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-pituca-navy"
           >
             <FaWhatsapp aria-hidden className="size-4" />
             Falar com o comercial no WhatsApp
@@ -237,7 +230,7 @@ export default function Footer() {
               </a>
             </div>
           </div>
-          <div className="flex flex-col items-center justify-between gap-2 text-center text-sm text-pituca-white/85 sm:flex-row sm:text-start">
+          <div className="flex flex-col items-center justify-between gap-2 text-center text-sm text-white/85 sm:flex-row sm:text-start">
             <p>
               Coisa de criança.<sup className="text-[0.6em]">®</sup> desde
               1970. Pituca é uma marca{' '}

@@ -10,8 +10,12 @@ import {
 import { FaInstagram } from 'react-icons/fa';
 import { ButtonDefault } from '@/components/ButtonDefault';
 import { HeroShowcase, Reveal, StatValue } from '@/components/HomeShowcase';
+import { ProductCard } from '@/components/ProductCard';
 import { Testimonials } from '@/components/Testimonials';
+import { products } from '@/lib/products';
 import { INSTAGRAM_URL } from '@/lib/site';
+import { testimonials } from '@/lib/testimonials';
+import { TEXT_LINK_CLASSES } from '@/lib/utils';
 
 /* Copy: docs/copy-deck.md (seção HOME). Não editar texto sem passar pelo deck. */
 
@@ -43,6 +47,7 @@ const FASES = [
     // Céu claro do gradiente da marca; texto marinho (AA 5,1:1).
     className: 'bg-[#5BC5F2] text-[#143F8C]',
     arrowClassName: 'bg-[#143F8C]/10',
+    chipClassName: 'bg-white/35 backdrop-blur-[2px]',
   },
   {
     fase: '6–18 meses',
@@ -52,6 +57,7 @@ const FASES = [
     href: '/produtos/#mordedores',
     className: 'bg-[#FFC31F] text-[#143F8C]',
     arrowClassName: 'bg-[#143F8C]/10',
+    chipClassName: 'bg-white/35 backdrop-blur-[2px]',
   },
   {
     fase: '18 meses+',
@@ -61,6 +67,9 @@ const FASES = [
     href: '/produtos/#copos-e-pratos',
     className: 'bg-[#256FC1] text-white',
     arrowClassName: 'bg-white/15',
+    // Chip sólido: branco/35 sobre royal media 2,69 com texto branco;
+    // sólido + marinho profundo dá 14,8:1 nos dois temas.
+    chipClassName: 'bg-white text-[#0B2A52]',
   },
 ];
 
@@ -93,6 +102,9 @@ const STATS: {
   },
 ];
 
+// Os 3 produtos com selo "Mais vendido" do catálogo (lib/products.ts).
+const MAIS_VENDIDOS = products.filter((p) => p.badge === 'mais-vendido');
+
 // Fotos de produto existentes em public/produtos/ (strip do Instagram).
 const INSTAGRAM_FOTOS = [
   {
@@ -124,7 +136,7 @@ export default function Home() {
       <section className="relative w-full overflow-hidden">
         <div
           aria-hidden
-          className="absolute inset-0 -z-10 bg-gradient-to-b from-[#5BC5F2]/40 via-[#5BC5F2]/10 to-transparent dark:from-[#149CDF]/25 dark:via-[#149CDF]/5"
+          className="absolute inset-0 -z-10 bg-linear-to-b from-[#5BC5F2]/40 via-[#5BC5F2]/10 to-transparent dark:from-[#149CDF]/25 dark:via-[#149CDF]/5"
         />
         {/* Bolhas decorativas (mantidas) */}
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
@@ -137,14 +149,20 @@ export default function Home() {
         </div>
 
         <div className="mx-auto grid w-full max-w-7xl items-center gap-12 px-6 pt-36 pb-16 sm:px-12 sm:pt-40 sm:pb-20 lg:grid-cols-2 lg:px-16">
-          <Reveal className="flex flex-col items-start gap-6">
+          {/* Above the fold: animação em CSS puro (roda antes da hidratação e
+              o motion-safe: já respeita prefers-reduced-motion). NUNCA usar
+              Reveal aqui — o SSR nasceria com opacity: 0 inline (LCP). */}
+          <div className="flex flex-col items-start gap-6 motion-safe:animate-in motion-safe:fill-mode-backwards motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-700">
             <p className="inline-flex items-center gap-2 rounded-full border border-pituca-primary/15 bg-pituca-white/70 px-4 py-1.5 text-sm font-medium text-pituca-quaternary backdrop-blur-sm dark:border-border dark:bg-card/70 dark:text-foreground/80">
               <Sparkles aria-hidden className="size-4 text-pituca-secundary" />
               Desde 1970 no colo das famílias brasileiras
             </p>
             <h1 className="text-5xl text-pituca-primary sm:text-6xl xl:text-7xl dark:text-foreground">
               Coisa de{' '}
-              <span className="bg-gradient-to-r from-[#2E7FD8] to-[#149CDF] bg-clip-text text-transparent">
+              {/* Stop claro do gradiente escurecido SÓ no claro (#0E8CD0 =
+                  3,4:1 sobre #EAF6FE; #149CDF media 2,79). No escuro o par
+                  original já passa (3,5–4,7). Texto 72px → limiar 3:1. */}
+              <span className="bg-linear-to-r from-[#2E7FD8] to-[#0E8CD0] bg-clip-text text-transparent dark:to-[#149CDF]">
                 criança.
               </span>
               <sup className="align-super text-[0.35em]">®</sup>
@@ -188,9 +206,12 @@ export default function Home() {
                 Certificado pelo Inmetro
               </li>
             </ul>
-          </Reveal>
+          </div>
 
-          <Reveal delay={0.15} className="relative w-full">
+          <div
+            className="relative w-full motion-safe:animate-in motion-safe:fill-mode-backwards motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-700"
+            style={{ animationDelay: '150ms' }}
+          >
             <div
               aria-hidden
               className="pointer-events-none absolute -top-6 -right-4 size-24 rounded-full bg-[#FFC31F]/30 blur-xl"
@@ -199,7 +220,7 @@ export default function Home() {
               src="/produtos/mamadeira-acint-london-azul-240ml.jpg"
               alt="Mamadeira Pituca Acint London azul de 240 ml, com bico e válvula de silicone"
             />
-          </Reveal>
+          </div>
         </div>
       </section>
 
@@ -219,16 +240,18 @@ export default function Home() {
               <Reveal key={item.href} delay={0.1 * index}>
                 <Link
                   href={item.href}
-                  className={`group flex h-full flex-col gap-10 rounded-4xl p-7 shadow-lg shadow-pituca-primary/10 transition-transform outline-none hover:-translate-y-1 focus-visible:ring-4 focus-visible:ring-ring/60 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-8 ${item.className}`}
+                  className={`group flex h-full flex-col gap-10 rounded-4xl p-7 shadow-lg shadow-pituca-primary/10 transition-transform outline-none hover:-translate-y-1 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-8 ${item.className}`}
                 >
-                  <span className="inline-flex w-fit rounded-full bg-white/35 px-3 py-1 text-sm font-semibold backdrop-blur-[2px]">
+                  <span
+                    className={`inline-flex w-fit rounded-full px-3 py-1 text-sm font-semibold ${item.chipClassName}`}
+                  >
                     {item.fase}
                   </span>
                   <span className="mt-auto flex flex-col gap-1.5">
                     <span className="font-heading text-2xl font-semibold">
                       {item.title}
                     </span>
-                    <span className="flex items-end justify-between gap-3 text-sm font-medium opacity-90">
+                    <span className="flex items-end justify-between gap-3 text-sm font-medium">
                       {item.text}
                       <span
                         className={`inline-flex size-9 shrink-0 items-center justify-center rounded-full transition-transform group-hover:translate-x-1 motion-reduce:transition-none ${item.arrowClassName}`}
@@ -243,13 +266,44 @@ export default function Home() {
           </div>
         </section>
 
+        {/* ===== Mais vendidos ===== */}
+        <section className="w-full" aria-labelledby="mais-vendidos-titulo">
+          <Reveal className="mb-8 flex flex-col items-center gap-2 text-center">
+            <h2
+              id="mais-vendidos-titulo"
+              className="text-3xl text-pituca-primary sm:text-4xl dark:text-foreground"
+            >
+              Os mais pedidos pelas famílias
+            </h2>
+            <p className="max-w-2xl text-pituca-tertiary dark:text-muted-foreground">
+              Os três campeões do catálogo — peça direto pelo WhatsApp.
+            </p>
+          </Reveal>
+          <ul
+            role="list"
+            className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+          >
+            {MAIS_VENDIDOS.map((product, index) => (
+              <li key={product.slug} className="h-full">
+                <ProductCard product={product} index={index} />
+              </li>
+            ))}
+          </ul>
+          <p className="mt-8 text-center">
+            <Link href="/produtos" className={TEXT_LINK_CLASSES}>
+              Ver o catálogo completo →
+            </Link>
+          </p>
+        </section>
+
         {/* ===== Introdução ===== */}
         <Reveal className="flex max-w-3xl flex-col items-center gap-6 text-center">
           <h2 className="text-3xl text-pituca-primary sm:text-4xl dark:text-foreground">
             Coisa de criança — e coisa muito séria.
           </h2>
           <p className="text-lg text-pituca-tertiary sm:text-xl dark:text-muted-foreground">
-            Há mais de 50 anos a Pituca fabrica o que entra na rotina do bebê:
+            Há mais de 50 anos a Pituca, marca brasileira, fabrica o que entra
+            na rotina do bebê:
             a mamadeira da madrugada, a chupeta do soninho, o copo das
             primeiras tentativas. Cada detalhe nasce na nossa fábrica, no
             Ipiranga, com o cuidado de quem sabe que confiança não se pede —
@@ -313,7 +367,7 @@ export default function Home() {
                     {stat.claim}
                   </p>
                   {stat.source && (
-                    <small className="mt-auto text-xs font-medium tracking-wide text-pituca-tertiary/80 uppercase dark:text-muted-foreground/80">
+                    <small className="mt-auto text-xs font-medium tracking-wide text-pituca-tertiary uppercase dark:text-muted-foreground">
                       {stat.source}
                     </small>
                   )}
@@ -323,14 +377,18 @@ export default function Home() {
           </div>
         </Reveal>
 
-        {/* ===== (e) Depoimentos + selos ===== */}
+        {/* ===== (e) Depoimentos + selos =====
+            Gate de publicação: sem depoimentos reais (lib/testimonials.ts
+            vazio) a seção vira só a banda de selos, com heading neutro. */}
         <section className="w-full" aria-labelledby="depoimentos-titulo">
           <Reveal>
             <h2
               id="depoimentos-titulo"
               className="mb-8 text-center text-3xl text-pituca-primary sm:text-4xl dark:text-foreground"
             >
-              Amado pelas famílias
+              {testimonials.length > 0
+                ? 'Amado pelas famílias'
+                : 'Segurança comprovada'}
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
@@ -345,11 +403,11 @@ export default function Home() {
               id="instagram-titulo"
               className="text-3xl text-pituca-primary sm:text-4xl dark:text-foreground"
             >
-              Coisa de criança na vida real
+              Siga @pitucababy
             </h2>
             <p className="inline-flex items-center gap-2 text-pituca-tertiary dark:text-muted-foreground">
               <FaInstagram aria-hidden className="size-4 text-pituca-red" />
-              @pitucababy
+              As novidades da Pituca, direto no seu feed.
             </p>
           </Reveal>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5 sm:gap-4">
@@ -360,7 +418,7 @@ export default function Home() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${foto.alt} — abrir o Instagram da Pituca (nova aba)`}
-                  className="group relative block aspect-square overflow-hidden rounded-3xl shadow-md shadow-pituca-primary/10 outline-none focus-visible:ring-4 focus-visible:ring-ring/60"
+                  className="group relative block aspect-square overflow-hidden rounded-3xl shadow-md shadow-pituca-primary/10 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 >
                   <Image
                     src={foto.src}
@@ -369,7 +427,7 @@ export default function Home() {
                     sizes="(max-width: 639px) 46vw, (max-width: 767px) 30vw, 224px"
                     className="object-cover transition-transform duration-500 group-hover:scale-105 group-focus-visible:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                   />
-                  <span className="absolute inset-0 flex items-center justify-center gap-2 bg-pituca-navy/60 font-semibold text-pituca-white opacity-0 backdrop-blur-[2px] transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none">
+                  <span className="absolute inset-0 flex items-center justify-center gap-2 bg-pituca-navy/60 font-semibold text-white opacity-0 backdrop-blur-[2px] transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none">
                     <FaInstagram aria-hidden className="size-5" />
                     <span className="text-sm">@pitucababy</span>
                   </span>
@@ -381,7 +439,7 @@ export default function Home() {
 
         {/* ===== (g) Chamada final ===== */}
         <Reveal className="w-full">
-          <div className="relative w-full overflow-hidden rounded-4xl border border-pituca-primary/10 bg-gradient-to-br from-pituca-background-white via-pituca-white to-[#5BC5F2]/25 px-8 py-14 text-center shadow-lg shadow-pituca-primary/10 dark:border-border dark:from-card dark:via-card dark:to-[#149CDF]/15">
+          <div className="relative w-full overflow-hidden rounded-4xl border border-pituca-primary/10 bg-linear-to-br from-pituca-background-white via-pituca-white to-[#5BC5F2]/25 px-8 py-14 text-center shadow-lg shadow-pituca-primary/10 dark:border-border dark:from-card dark:via-card dark:to-[#149CDF]/15">
             <div aria-hidden className="pointer-events-none absolute inset-0">
               <div className="absolute -top-10 -right-10 size-40 rounded-full bg-[#5BC5F2]/20 blur-2xl" />
               <div className="absolute -bottom-12 -left-10 size-44 rounded-full bg-[#FFC31F]/15 blur-2xl" />

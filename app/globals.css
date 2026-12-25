@@ -15,6 +15,9 @@
   --color-pituca-background-white: var(--pituca-background-white);
   --color-pituca-primary: var(--pituca-primary);
   --color-pituca-secundary: var(--pituca-secundary);
+  /* Alias com a grafia correta — "secundary" (typo) é o nome canônico e NÃO
+     muda; o alias só evita que um futuro `pituca-secondary` caia no vazio. */
+  --color-pituca-secondary: var(--pituca-secundary);
   --color-pituca-tertiary: var(--pituca-tertiary);
   --color-pituca-quaternary: var(--pituca-quaternary);
   --color-pituca-white: var(--pituca-white);

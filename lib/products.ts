@@ -248,9 +248,10 @@ export function getProductsByCategoria(categoria: Categoria): Product[] {
  * Link wa.me do catálogo com a mensagem pré-preenchida do copy deck (4.6).
  * A montagem da URL vive em lib/site.ts (fonte única dos contatos); aqui só
  * entra o texto — com produto, o dois-pontos no fim evita problema de gênero.
- * Mantém a assinatura antiga de '@/lib/products' (recebe o NOME do produto).
+ * Recebe o NOME do produto (diferente de whatsappLink de '@/lib/site', que
+ * recebe a mensagem pronta — por isso o nome distinto).
  */
-export function whatsappLink(nomeProduto?: string): string {
+export function whatsappProductLink(nomeProduto?: string): string {
   const mensagem = nomeProduto
     ? `Olá! Vim pelo site da Pituca e quero saber mais sobre: ${nomeProduto}`
     : 'Olá! Vim pelo site da Pituca e quero saber mais sobre os produtos.';

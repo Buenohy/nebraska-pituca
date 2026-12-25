@@ -7,7 +7,12 @@ import { cn, PITUCA_EASE } from '@/lib/utils';
 
 /**
  * Fade-in suave ao entrar na viewport (uma única vez).
- * Com prefers-reduced-motion o conteúdo aparece sem animação.
+ * Alvos SEMPRE definidos (como em ProductCard): com prefers-reduced-motion
+ * a transição tem duração 0, mas o whileInView ainda restaura opacity: 1 —
+ * nunca deixe o alvo undefined, senão quem tem RM fica preso em opacity: 0
+ * (o build estático emite o estado inicial com useReducedMotion() = false).
+ * NÃO usar no conteúdo above-the-fold: lá o padrão é CSS (motion-safe:
+ * animate-in), que pinta antes da hidratação.
  */
 export function Reveal({
   children,
@@ -23,10 +28,14 @@ export function Reveal({
   return (
     <motion.div
       className={className}
-      initial={reduceMotion ? false : { opacity: 0, y: 28 }}
-      whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+      initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '0px 0px -80px 0px' }}
-      transition={{ duration: 0.6, delay, ease: PITUCA_EASE }}
+      transition={{
+        duration: reduceMotion ? 0 : 0.6,
+        delay: reduceMotion ? 0 : delay,
+        ease: PITUCA_EASE,
+      }}
     >
       {children}
     </motion.div>
@@ -123,6 +132,7 @@ export function HeroShowcase({
             fill
             sizes="(max-width: 639px) 80vw, 416px"
             preload
+            fetchPriority="high"
             className="object-cover"
           />
         </div>

@@ -5,7 +5,13 @@ import { AnnouncementBar } from '@/components/AnnouncementBar';
 import { Navbar } from '@/components/Navbar';
 import { ThemeProvider } from '@/components/theme-provider';
 import Footer from '@/components/Footer';
-import { SITE_NAME, SITE_URL } from '@/lib/site';
+import {
+  EMAIL,
+  INSTAGRAM_URL,
+  PHONE_TEL,
+  SITE_NAME,
+  SITE_URL,
+} from '@/lib/site';
 
 // Display da marca: Fredoka variável (títulos), ar alegre sem perder o premium.
 const fredoka = Fredoka({
@@ -71,6 +77,51 @@ export const viewport: Viewport = {
   ],
 };
 
+/**
+ * Organization JSON-LD (uma vez por site, no layout). Fatos do copy deck;
+ * sem rating/review/horário/endereço completo — pendências do dono.
+ * Telefone no formato E.164 (PHONE_TEL sem o prefixo "tel:").
+ */
+const PHONE_E164 = PHONE_TEL.replace('tel:', '');
+const organizationJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${SITE_URL}/#organization`,
+  name: 'Pituca',
+  url: SITE_URL,
+  logo: {
+    '@type': 'ImageObject',
+    url: `${SITE_URL}/pituca-logo.png`,
+    width: 384,
+    height: 384,
+  },
+  image: `${SITE_URL}/og-pituca.jpg`,
+  slogan: 'Coisa de criança.®',
+  foundingDate: '1970',
+  description:
+    'Mamadeiras, chupetas e acessórios de bebê fabricados desde 1970 no Ipiranga, em São Paulo. Livres de BPA, com certificação Inmetro e aprovação Anvisa.',
+  telephone: PHONE_E164,
+  email: EMAIL,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'São Paulo',
+    addressRegion: 'SP',
+    addressCountry: 'BR',
+  },
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'customer service',
+    telephone: PHONE_E164,
+    email: EMAIL,
+    availableLanguage: 'Portuguese',
+  },
+  parentOrganization: {
+    '@type': 'Organization',
+    name: 'Nebraska',
+  },
+  sameAs: [INSTAGRAM_URL],
+};
+
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html
@@ -79,6 +130,20 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       className={`${fredoka.variable} ${nunitoSans.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        {/* Skip-link: 1º elemento focável da página; aparece fixo acima do
+            cabeçalho ao receber foco (cores fixas: navy + branco, 9,9:1). */}
+        <a
+          href="#conteudo"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:rounded-xl focus:bg-pituca-navy focus:px-5 focus:py-3 focus:font-semibold focus:text-white focus-visible:ring-2 focus-visible:ring-pituca-secundary focus-visible:ring-offset-2"
+        >
+          Pular para o conteúdo
+        </a>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationJsonLd).replace(/</g, '\\u003c'),
+          }}
+        />
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
@@ -87,7 +152,9 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         >
           <AnnouncementBar />
           <Navbar />
-          <main className="flex-1 flex flex-col">{children}</main>
+          <main id="conteudo" tabIndex={-1} className="flex-1 flex flex-col">
+            {children}
+          </main>
           <Footer />
         </ThemeProvider>
       </body>

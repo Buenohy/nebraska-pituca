@@ -2,7 +2,7 @@
 
 import { Accordion as AccordionPrimitive } from '@base-ui/react/accordion';
 import { ChevronDown } from 'lucide-react';
-import { cn } from 'cn';
+import { cn } from '@/lib/utils';
 
 type WithClassName = { className?: string };
 
@@ -27,7 +27,7 @@ function AccordionItem({
     <AccordionPrimitive.Item
       data-slot="accordion-item"
       className={cn(
-        'rounded-3xl border border-pituca-primary/10 bg-pituca-white shadow-lg shadow-pituca-primary/5 transition-shadow duration-300 data-open:shadow-xl data-open:shadow-pituca-primary/10 dark:border-pituca-primary/25 dark:bg-pituca-quaternary/20',
+        'rounded-3xl border border-pituca-primary/10 bg-pituca-white shadow-lg shadow-pituca-primary/5 transition-shadow duration-300 data-open:shadow-xl data-open:shadow-pituca-primary/10 dark:border-border dark:bg-card',
         className,
       )}
       {...props}
@@ -45,7 +45,7 @@ function AccordionTrigger({
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(
-          'group flex w-full cursor-pointer items-center justify-between gap-4 rounded-3xl px-5 py-4 text-left text-base font-semibold text-pituca-quaternary transition-colors outline-none select-none hover:text-pituca-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pituca-primary data-panel-open:text-pituca-primary sm:px-7 sm:py-5 sm:text-lg dark:text-pituca-background-white dark:data-panel-open:text-pituca-primary',
+          'group flex w-full cursor-pointer items-center justify-between gap-4 rounded-3xl px-5 py-4 text-left text-base font-semibold text-pituca-quaternary transition-colors outline-none select-none hover:text-pituca-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 data-panel-open:text-pituca-primary sm:px-7 sm:py-5 sm:text-lg',
           className,
         )}
         {...props}
@@ -76,7 +76,7 @@ function AccordionContent({
       )}
       {...props}
     >
-      <div className="px-5 pb-5 text-base leading-relaxed text-pituca-tertiary sm:px-7 sm:pb-6 dark:text-pituca-background-white/75">
+      <div className="px-5 pb-5 text-base leading-relaxed text-pituca-tertiary sm:px-7 sm:pb-6">
         {children}
       </div>
     </AccordionPrimitive.Panel>
