@@ -45,7 +45,7 @@ COMO e QUANDO, dentro dos limites deste mandato.
 | URL da página do Facebook | `lib/site.ts` → `FACEBOOK_URL` (null = não aparece no footer) |
 | Fotos oficiais dos produtos | `public/produtos/<slug>.<ext>` (mesmos nomes; origens em `docs/FONTES-fotos-produtos.md`) |
 | Depoimentos reais autorizados | `lib/testimonials.ts` (troca 1 para 1) |
-| Logos de varejistas (se confirmado) | `lib/retailers.ts` + `public/varejo/` — criar stub vazio |
+| Logos de varejistas (se confirmado) | `lib/retailers.ts` → `retailers` (stub criado 27/12; vazio = seção "Onde encontrar" sem logos) + `public/varejo/` |
 | Endereço completo + pino do mapa | `lib/site.ts` → `ADDRESS_DISPLAY`, `MAPS_EMBED_URL` |
 
 ## Guardiões permanentes (re-acionados a cada onda)
@@ -76,18 +76,31 @@ COMO e QUANDO, dentro dos limites deste mandato.
    verdes; contraste re-medido no Chrome = **0 reprovas nos 2 temas**
    (429 pares/tema); reduced-motion ok; foco contido no menu mobile.
    Restos cosméticos movidos para o item 7.
-3. Criar plugues faltantes: ~~`FACEBOOK_URL`~~ ✅, `lib/retailers.ts` stub.
-4. Performance fase 2: cortar JS da home (migrar `Reveal` below-fold para o
-   padrão CSS do FAQ — hoje ~963 KB hidratam). O LCP em si já foi resolvido
-   na onda 2b (hero em CSS + fetchPriority; logo 192px; ícones −79%/−76%).
-5. Seção "Onde encontrar" (texto + CTA lojista; SEM logos de terceiros até
-   confirmação do dono).
+3. ~~Criar plugues faltantes: `FACEBOOK_URL` ✅, `lib/retailers.ts` stub~~
+   ✅ 27/12 — stub criado e já ligado ao gate da seção "Onde encontrar".
+4. ~~Performance fase 2: cortar JS da home (migrar `Reveal` para o padrão
+   CSS do FAQ)~~ ✅ 27/12 — Home 100% CSS (`ANIMATE_IN_CLASSES` em
+   `lib/utils.ts`), `Reveal` removido do código; 15 fronteiras de cliente a
+   menos; JS referenciado pela home 963→950 KB (o chunk motion continua, por
+   Navbar/AnnouncementBar/ProductCard — virou o item 9). O LCP em si já
+   tinha sido resolvido na onda 2b.
+5. ~~Seção "Onde encontrar"~~ ✅ 27/12 — texto do copy-deck §2.7 + CTA
+   revendedor (`REVENDEDOR_MESSAGE`) + linha do lojista; SEM logos de
+   terceiros (gate `lib/retailers.ts` vazio até confirmação do dono).
 6. ~~Dark mode fino pós-redesign (pares AA re-verificados)~~ ✅ 25/12 —
    auditor de Temas mediu 0 reprovas nos 2 temas após a onda 2b.
-7. Polimento restante: acento amarelo no hero de /produtos e na 404 (censo
-   do quente da UI), helper de metadata OG (4 páginas repetem o bloco),
-   consultor re-sincroniza `docs/arquitetura.md` (linhas mudaram na 2b).
-8. Re-rodar QA completo (célula F) e fechar os 🟡 restantes.
+7. ~~Polimento restante~~ ✅ 27/12 — acento amarelo no hero de /produtos e
+   na 404; `lib/metadata.ts` (`pageMetadata()`) unifica o bloco OG/Twitter
+   das 4 páginas internas; `docs/arquitetura.md` re-sincronizado.
+8. Re-rodar QA completo (célula F) e fechar os 🟡 restantes. Parcial 27/12:
+   tsc/lint/build verdes; conteúdo conferido no `out/`; responsividade
+   re-medida por CDP com emulação mobile — **0 overflow horizontal em
+   7 larguras (360-1440) × 5 páginas**; mapa de /contato corrigido a pedido
+   do dono (iframe acompanha o cartão; card Endereço centrado no desktop).
+   Falta a matriz completa dos guardiões (30 combinações + contraste).
+9. (novo, candidato) Tirar o motion/react de Navbar/AnnouncementBar/
+   ProductCard para zerar o chunk motion da home — avaliar custo×benefício
+   antes de executar.
 
 ## Critério de parada
 
