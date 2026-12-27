@@ -113,6 +113,9 @@ export default function ContatoPage() {
           </div>
 
           <div className="grid gap-6 lg:grid-cols-3">
+            {/* lg:items-center: na linha do mapa o card estica até a altura
+                do iframe; com o conteúdo centralizado ele preenche o cartão
+                em vez de sobrar um vazio embaixo. */}
             <ContactCard
               title="Endereço"
               value={ADDRESS_DISPLAY}
@@ -120,16 +123,20 @@ export default function ContatoPage() {
               icon={<MapPin className="size-6" />}
               href={MAPS_URL}
               external
-              className="lg:col-span-1"
+              className="lg:col-span-1 lg:items-center"
             />
-            <div className="overflow-hidden rounded-4xl border border-pituca-primary/10 shadow-lg shadow-pituca-primary/10 lg:col-span-2 dark:border-pituca-primary/25">
+            {/* O iframe usa h-full + min-h (não altura fixa): acompanha a
+                altura da linha em qualquer largura/zoom, sem deixar faixa
+                vazia dentro do cartão. O bg cobre o carregamento sem clarão
+                branco no tema escuro. */}
+            <div className="overflow-hidden rounded-4xl border border-pituca-primary/10 bg-pituca-white shadow-lg shadow-pituca-primary/10 lg:col-span-2 dark:border-pituca-primary/25 dark:bg-card">
               <iframe
                 src={MAPS_EMBED_URL}
                 title="Mapa do bairro Ipiranga, São Paulo/SP — região da Pituca"
                 loading="lazy"
                 allowFullScreen
                 referrerPolicy="no-referrer-when-downgrade"
-                className="h-[320px] w-full border-0 sm:h-[400px]"
+                className="h-full min-h-[320px] w-full border-0 sm:min-h-[400px]"
               />
             </div>
           </div>
