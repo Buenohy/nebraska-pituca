@@ -6,43 +6,6 @@ import { animate, motion, useInView, useReducedMotion } from 'motion/react';
 import { cn, PITUCA_EASE } from '@/lib/utils';
 
 /**
- * Fade-in suave ao entrar na viewport (uma única vez).
- * Alvos SEMPRE definidos (como em ProductCard): com prefers-reduced-motion
- * a transição tem duração 0, mas o whileInView ainda restaura opacity: 1 —
- * nunca deixe o alvo undefined, senão quem tem RM fica preso em opacity: 0
- * (o build estático emite o estado inicial com useReducedMotion() = false).
- * NÃO usar no conteúdo above-the-fold: lá o padrão é CSS (motion-safe:
- * animate-in), que pinta antes da hidratação.
- */
-export function Reveal({
-  children,
-  className,
-  delay = 0,
-}: {
-  children: React.ReactNode;
-  className?: string;
-  delay?: number;
-}) {
-  const reduceMotion = useReducedMotion();
-
-  return (
-    <motion.div
-      className={className}
-      initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 28 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '0px 0px -80px 0px' }}
-      transition={{
-        duration: reduceMotion ? 0 : 0.6,
-        delay: reduceMotion ? 0 : delay,
-        ease: PITUCA_EASE,
-      }}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
-/**
  * Número com contagem animada quando entra na viewport.
  * SSR e leitores de tela recebem o valor final direto.
  */

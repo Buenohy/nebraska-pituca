@@ -146,6 +146,25 @@ Os `alt` das fotos já existem e ficam como estão. Rótulos acessíveis:
 **HOME > CTA FINAL > botão secundário** (link `/contato`)
 > **Falar com a gente**
 
+### 2.7 HOME > ONDE ENCONTRAR *(seção nova de 27/12 — backlog 5 do mandato; copy derivada das respostas 5.1-6 e 5.1-7 do FAQ, nenhum fato novo)*
+
+**HOME > ONDE ENCONTRAR > H2**
+> Onde encontrar a Pituca
+
+**HOME > ONDE ENCONTRAR > texto**
+> Nossos produtos estão em lojas de artigos infantis, farmácias e atacadistas de todo o Brasil. Não achou um ponto de venda perto de você? Chame a gente no WhatsApp que indicamos o revendedor mais próximo.
+
+**HOME > ONDE ENCONTRAR > botão** (wa.me com `REVENDEDOR_MESSAGE`)
+> **Encontrar um revendedor**
+
+**HOME > ONDE ENCONTRAR > mensagem pré-preenchida** (`REVENDEDOR_MESSAGE` em `lib/site.ts`)
+> Olá! Vim pelo site da Pituca e quero encontrar um revendedor perto de mim.
+
+**HOME > ONDE ENCONTRAR > linha do lojista** (link wa.me com `REVENDA_MESSAGE`)
+> Tem uma loja? **Chame o nosso time comercial e revenda Pituca →**
+
+Nota: logos de varejistas NÃO entram no texto — só pelo gate `lib/retailers.ts` (vazio até o dono confirmar varejistas e direitos das logos; arquivos em `public/varejo/`).
+
 ---
 
 ## 3. SOBRE (`app/sobre/page.tsx`)
@@ -467,7 +486,7 @@ O numeral "404" grande fica. Abaixo dele:
 | Arquivo | Blocos do deck |
 |---|---|
 | `app/layout.tsx` | 8.1 (title default), 8.2 (description default + OG alt) |
-| `app/page.tsx` | 2.1 hero (pill, H1, subtítulo, CTAs, selos) · 2.3 intro · 2.4 diferenciais · 2.5 stats · 2.6 CTA final |
+| `app/page.tsx` | 2.1 hero (pill, H1, subtítulo, CTAs, selos) · 2.3 intro · 2.4 diferenciais · 2.5 stats · 2.6 CTA final · 2.7 onde encontrar |
 | `components/HomeCarousel.tsx` | 2.2 microcopy do carrossel (só aria-labels; `alt` das fotos não mudam) |
 | `app/sobre/page.tsx` | 3.1 cabeçalho · 3.2 história (3 §§) · 3.3 missão/visão/valores + 8.4 description |
 | `app/produtos/page.tsx` | 4.1 hero · 4.2 intros de categoria (bloco novo sob cada H2) · 4.4 fecho "não encontrou" + 8.3 description |

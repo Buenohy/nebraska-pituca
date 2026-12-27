@@ -34,6 +34,10 @@ export const REVENDA_MESSAGE =
 export const DUVIDA_MESSAGE =
   'Olá! Vim pelo site da Pituca e quero tirar uma dúvida.';
 
+/** Mensagem pré-preenchida do CTA "Onde encontrar" (Home). */
+export const REVENDEDOR_MESSAGE =
+  'Olá! Vim pelo site da Pituca e quero encontrar um revendedor perto de mim.';
+
 /** Link wa.me com mensagem pré-preenchida (urlencoded). */
 export function whatsappLink(message?: string): string {
   if (!message) return WHATSAPP_URL;

@@ -7,15 +7,21 @@ import {
   Sparkles,
   Sprout,
 } from 'lucide-react';
-import { FaInstagram } from 'react-icons/fa';
+import { FaInstagram, FaWhatsapp } from 'react-icons/fa';
 import { ButtonDefault } from '@/components/ButtonDefault';
-import { HeroShowcase, Reveal, StatValue } from '@/components/HomeShowcase';
+import { HeroShowcase, StatValue } from '@/components/HomeShowcase';
 import { ProductCard } from '@/components/ProductCard';
 import { Testimonials } from '@/components/Testimonials';
 import { products } from '@/lib/products';
-import { INSTAGRAM_URL } from '@/lib/site';
+import { retailers } from '@/lib/retailers';
+import {
+  INSTAGRAM_URL,
+  REVENDA_MESSAGE,
+  REVENDEDOR_MESSAGE,
+  whatsappLink,
+} from '@/lib/site';
 import { testimonials } from '@/lib/testimonials';
-import { TEXT_LINK_CLASSES } from '@/lib/utils';
+import { ANIMATE_IN_CLASSES, TEXT_LINK_CLASSES } from '@/lib/utils';
 
 /* Copy: docs/copy-deck.md (seção HOME). Não editar texto sem passar pelo deck. */
 
@@ -149,10 +155,10 @@ export default function Home() {
         </div>
 
         <div className="mx-auto grid w-full max-w-7xl items-center gap-12 px-6 pt-36 pb-16 sm:px-12 sm:pt-40 sm:pb-20 lg:grid-cols-2 lg:px-16">
-          {/* Above the fold: animação em CSS puro (roda antes da hidratação e
-              o motion-safe: já respeita prefers-reduced-motion). NUNCA usar
-              Reveal aqui — o SSR nasceria com opacity: 0 inline (LCP). */}
-          <div className="flex flex-col items-start gap-6 motion-safe:animate-in motion-safe:fill-mode-backwards motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-700">
+          {/* A home inteira anima com ANIMATE_IN_CLASSES (CSS puro): pinta
+              antes da hidratação. Não reintroduzir animação de JS aqui —
+              motion fica restrito a HeroShowcase/StatValue/ProductCard. */}
+          <div className={`flex flex-col items-start gap-6 ${ANIMATE_IN_CLASSES}`}>
             <p className="inline-flex items-center gap-2 rounded-full border border-pituca-primary/15 bg-pituca-white/70 px-4 py-1.5 text-sm font-medium text-pituca-quaternary backdrop-blur-sm dark:border-border dark:bg-card/70 dark:text-foreground/80">
               <Sparkles aria-hidden className="size-4 text-pituca-secundary" />
               Desde 1970 no colo das famílias brasileiras
@@ -209,7 +215,7 @@ export default function Home() {
           </div>
 
           <div
-            className="relative w-full motion-safe:animate-in motion-safe:fill-mode-backwards motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-700"
+            className={`relative w-full ${ANIMATE_IN_CLASSES}`}
             style={{ animationDelay: '150ms' }}
           >
             <div
@@ -227,17 +233,21 @@ export default function Home() {
       <div className="flex w-full max-w-7xl flex-col items-center gap-20 px-6 py-16 sm:px-12 sm:gap-24 lg:px-16">
         {/* ===== (b) Para cada fase ===== */}
         <section className="w-full" aria-labelledby="fases-titulo">
-          <Reveal>
+          <div className={ANIMATE_IN_CLASSES}>
             <h2
               id="fases-titulo"
               className="mb-8 text-center text-3xl text-pituca-primary sm:text-4xl dark:text-foreground"
             >
               Para cada fase
             </h2>
-          </Reveal>
+          </div>
           <div className="grid gap-5 sm:grid-cols-3 lg:gap-6">
             {FASES.map((item, index) => (
-              <Reveal key={item.href} delay={0.1 * index}>
+              <div
+                key={item.href}
+                className={ANIMATE_IN_CLASSES}
+                style={{ animationDelay: `${index * 100}ms` }}
+              >
                 <Link
                   href={item.href}
                   className={`group flex h-full flex-col gap-10 rounded-4xl p-7 shadow-lg shadow-pituca-primary/10 transition-transform outline-none hover:-translate-y-1 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-8 ${item.className}`}
@@ -261,14 +271,16 @@ export default function Home() {
                     </span>
                   </span>
                 </Link>
-              </Reveal>
+              </div>
             ))}
           </div>
         </section>
 
         {/* ===== Mais vendidos ===== */}
         <section className="w-full" aria-labelledby="mais-vendidos-titulo">
-          <Reveal className="mb-8 flex flex-col items-center gap-2 text-center">
+          <div
+            className={`mb-8 flex flex-col items-center gap-2 text-center ${ANIMATE_IN_CLASSES}`}
+          >
             <h2
               id="mais-vendidos-titulo"
               className="text-3xl text-pituca-primary sm:text-4xl dark:text-foreground"
@@ -278,7 +290,7 @@ export default function Home() {
             <p className="max-w-2xl text-pituca-tertiary dark:text-muted-foreground">
               Os três campeões do catálogo — peça direto pelo WhatsApp.
             </p>
-          </Reveal>
+          </div>
           <ul
             role="list"
             className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
@@ -297,7 +309,9 @@ export default function Home() {
         </section>
 
         {/* ===== Introdução ===== */}
-        <Reveal className="flex max-w-3xl flex-col items-center gap-6 text-center">
+        <div
+          className={`flex max-w-3xl flex-col items-center gap-6 text-center ${ANIMATE_IN_CLASSES}`}
+        >
           <h2 className="text-3xl text-pituca-primary sm:text-4xl dark:text-foreground">
             Coisa de criança — e coisa muito séria.
           </h2>
@@ -309,11 +323,11 @@ export default function Home() {
             Ipiranga, com o cuidado de quem sabe que confiança não se pede —
             se constrói, mamada por mamada.
           </p>
-        </Reveal>
+        </div>
 
         {/* ===== (c) Diferenciais ===== */}
         <div className="flex w-full flex-col items-center gap-12 lg:flex-row">
-          <Reveal className="flex w-full justify-center lg:w-1/2">
+          <div className={`flex w-full justify-center lg:w-1/2 ${ANIMATE_IN_CLASSES}`}>
             <Image
               src="/sobre-01.jpg"
               alt="Bebê recém-nascido sorrindo de olhos fechados"
@@ -322,18 +336,18 @@ export default function Home() {
               sizes="(max-width: 1023px) 92vw, 448px"
               className="h-auto w-full max-w-md rounded-4xl object-cover shadow-xl shadow-pituca-primary/15"
             />
-          </Reveal>
+          </div>
           <div className="flex w-full flex-col gap-6 lg:w-1/2">
-            <Reveal>
+            <div className={ANIMATE_IN_CLASSES}>
               <h2 className="text-3xl text-pituca-primary sm:text-4xl dark:text-foreground">
                 Por que escolher a Pituca?
               </h2>
-            </Reveal>
+            </div>
             {DIFERENCIAIS.map((item, index) => (
-              <Reveal
+              <div
                 key={item.title}
-                delay={0.1 * (index + 1)}
-                className="flex items-start gap-4"
+                className={`flex items-start gap-4 ${ANIMATE_IN_CLASSES}`}
+                style={{ animationDelay: `${(index + 1) * 100}ms` }}
               >
                 <span className="inline-flex shrink-0 items-center justify-center rounded-2xl bg-pituca-background-white p-2.5 dark:bg-card">
                   <item.icon
@@ -349,13 +363,13 @@ export default function Home() {
                     {item.text}
                   </p>
                 </div>
-              </Reveal>
+              </div>
             ))}
           </div>
         </div>
 
         {/* ===== (d) Estatísticas ===== */}
-        <Reveal className="w-full">
+        <div className={`w-full ${ANIMATE_IN_CLASSES}`}>
           <div className="w-full rounded-4xl border border-pituca-primary/10 bg-pituca-white px-8 py-10 shadow-lg shadow-pituca-primary/10 dark:border-border dark:bg-card">
             <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
               {STATS.map((stat, index) => (
@@ -375,13 +389,13 @@ export default function Home() {
               ))}
             </div>
           </div>
-        </Reveal>
+        </div>
 
         {/* ===== (e) Depoimentos + selos =====
             Gate de publicação: sem depoimentos reais (lib/testimonials.ts
             vazio) a seção vira só a banda de selos, com heading neutro. */}
         <section className="w-full" aria-labelledby="depoimentos-titulo">
-          <Reveal>
+          <div className={ANIMATE_IN_CLASSES}>
             <h2
               id="depoimentos-titulo"
               className="mb-8 text-center text-3xl text-pituca-primary sm:text-4xl dark:text-foreground"
@@ -390,15 +404,85 @@ export default function Home() {
                 ? 'Amado pelas famílias'
                 : 'Segurança comprovada'}
             </h2>
-          </Reveal>
-          <Reveal delay={0.1}>
+          </div>
+          <div className={ANIMATE_IN_CLASSES} style={{ animationDelay: '100ms' }}>
             <Testimonials />
-          </Reveal>
+          </div>
+        </section>
+
+        {/* ===== (e2) Onde encontrar =====
+            Copy derivada do FAQ (onde-comprar/revenda) — copy-deck 2.7.
+            GATE como o de depoimentos: lib/retailers.ts vazio = nenhum
+            logo de terceiro; quando o dono confirmar varejistas e
+            direitos, a banda de logos entra sozinha. */}
+        <section
+          id="onde-encontrar"
+          aria-labelledby="onde-encontrar-titulo"
+          className="w-full scroll-mt-28"
+        >
+          <div
+            className={`flex flex-col items-center gap-5 text-center ${ANIMATE_IN_CLASSES}`}
+          >
+            <h2
+              id="onde-encontrar-titulo"
+              className="text-3xl text-pituca-primary sm:text-4xl dark:text-foreground"
+            >
+              Onde encontrar a Pituca
+            </h2>
+            <p className="max-w-2xl text-lg text-pituca-tertiary dark:text-muted-foreground">
+              Nossos produtos estão em lojas de artigos infantis, farmácias e
+              atacadistas de todo o Brasil. Não achou um ponto de venda perto
+              de você? Chame a gente no WhatsApp que indicamos o revendedor
+              mais próximo.
+            </p>
+            <a
+              href={whatsappLink(REVENDEDOR_MESSAGE)}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Encontrar um revendedor pelo WhatsApp (abre em nova aba)"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-pituca-secundary px-7 py-3.5 font-bold text-pituca-navy transition-colors duration-300 outline-none hover:bg-[color-mix(in_oklch,var(--secondary),var(--secondary-foreground)_8%)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            >
+              <FaWhatsapp aria-hidden className="size-4" />
+              Encontrar um revendedor
+            </a>
+            {retailers.length > 0 && (
+              <ul
+                role="list"
+                aria-label="Varejistas que vendem Pituca"
+                className="mt-4 flex flex-wrap items-center justify-center gap-x-10 gap-y-6"
+              >
+                {retailers.map((retailer) => (
+                  <li key={retailer.logo}>
+                    <Image
+                      src={retailer.logo}
+                      alt={retailer.name}
+                      width={120}
+                      height={48}
+                      className="h-10 w-auto object-contain sm:h-12"
+                    />
+                  </li>
+                ))}
+              </ul>
+            )}
+            <p className="text-sm text-pituca-tertiary dark:text-muted-foreground">
+              Tem uma loja?{' '}
+              <a
+                href={whatsappLink(REVENDA_MESSAGE)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={TEXT_LINK_CLASSES}
+              >
+                Chame o nosso time comercial e revenda Pituca →
+              </a>
+            </p>
+          </div>
         </section>
 
         {/* ===== (f) Strip Instagram ===== */}
         <section className="w-full" aria-labelledby="instagram-titulo">
-          <Reveal className="mb-8 flex flex-col items-center gap-2 text-center">
+          <div
+            className={`mb-8 flex flex-col items-center gap-2 text-center ${ANIMATE_IN_CLASSES}`}
+          >
             <h2
               id="instagram-titulo"
               className="text-3xl text-pituca-primary sm:text-4xl dark:text-foreground"
@@ -409,10 +493,14 @@ export default function Home() {
               <FaInstagram aria-hidden className="size-4 text-pituca-red" />
               As novidades da Pituca, direto no seu feed.
             </p>
-          </Reveal>
+          </div>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5 sm:gap-4">
             {INSTAGRAM_FOTOS.map((foto, index) => (
-              <Reveal key={foto.src} delay={0.06 * index}>
+              <div
+                key={foto.src}
+                className={ANIMATE_IN_CLASSES}
+                style={{ animationDelay: `${index * 60}ms` }}
+              >
                 <a
                   href={INSTAGRAM_URL}
                   target="_blank"
@@ -432,13 +520,13 @@ export default function Home() {
                     <span className="text-sm">@pitucababy</span>
                   </span>
                 </a>
-              </Reveal>
+              </div>
             ))}
           </div>
         </section>
 
         {/* ===== (g) Chamada final ===== */}
-        <Reveal className="w-full">
+        <div className={`w-full ${ANIMATE_IN_CLASSES}`}>
           <div className="relative w-full overflow-hidden rounded-4xl border border-pituca-primary/10 bg-linear-to-br from-pituca-background-white via-pituca-white to-[#5BC5F2]/25 px-8 py-14 text-center shadow-lg shadow-pituca-primary/10 dark:border-border dark:from-card dark:via-card dark:to-[#149CDF]/15">
             <div aria-hidden className="pointer-events-none absolute inset-0">
               <div className="absolute -top-10 -right-10 size-40 rounded-full bg-[#5BC5F2]/20 blur-2xl" />
@@ -468,7 +556,7 @@ export default function Home() {
               </div>
             </div>
           </div>
-        </Reveal>
+        </div>
       </div>
     </div>
   );
