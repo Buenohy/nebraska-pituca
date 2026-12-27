@@ -1,7 +1,7 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { ProductCard } from '@/components/ProductCard';
+import { pageMetadata } from '@/lib/metadata';
 import {
   categorias,
   categoriaId,
@@ -10,36 +10,12 @@ import {
   whatsappProductLink,
 } from '@/lib/products';
 
-const PAGE_TITLE = 'Produtos: mamadeiras, chupetas e mordedores | Pituca';
-const PAGE_DESCRIPTION =
-  'Catálogo Pituca: mamadeiras, chupetas, bicos de mamadeira, mordedores, copos e pratos para cada fase do bebê. Fabricação desde 1970 — peça pelo WhatsApp.';
-
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Produtos: mamadeiras, chupetas e mordedores',
-  description: PAGE_DESCRIPTION,
-  openGraph: {
-    type: 'website',
-    locale: 'pt_BR',
-    siteName: 'Pituca',
-    url: '/produtos',
-    title: PAGE_TITLE,
-    description: PAGE_DESCRIPTION,
-    images: [
-      {
-        url: '/og-pituca.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'Logo Pituca — Coisa de criança.®',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: PAGE_TITLE,
-    description: PAGE_DESCRIPTION,
-    images: ['/og-pituca.jpg'],
-  },
-};
+  description:
+    'Catálogo Pituca: mamadeiras, chupetas, bicos de mamadeira, mordedores, copos e pratos para cada fase do bebê. Fabricação desde 1970 — peça pelo WhatsApp.',
+  path: '/produtos',
+});
 
 export default function ProdutosPage() {
   return (
@@ -47,12 +23,15 @@ export default function ProdutosPage() {
       {/* Hero */}
       <section className="w-full max-w-7xl px-6 pt-28 sm:px-12 sm:pt-32 lg:px-16">
         <div className="relative overflow-hidden rounded-4xl bg-linear-to-br from-[#5BC5F2] to-[#149CDF] px-8 py-14 text-center sm:px-14 sm:py-20">
-          {/* Bolhas decorativas (branco fixo: o gradiente céu é igual nos 2 temas) */}
+          {/* Bolhas decorativas (cores fixas: o gradiente céu é igual nos 2
+              temas). O amarelo é o acento quente da marca, como no hero da
+              Home. */}
           <div aria-hidden="true" className="pointer-events-none absolute inset-0">
             <div className="absolute -left-10 -top-12 size-44 rounded-full bg-white/15" />
-            <div className="absolute right-10 top-8 size-16 rounded-full bg-white/20" />
-            <div className="absolute -bottom-16 left-1/4 size-40 rounded-full bg-white/10" />
+            <div className="absolute right-10 top-8 size-16 rounded-full bg-[#FFC31F]/45" />
+            <div className="absolute -bottom-16 left-1/4 size-40 rounded-full bg-[#FFC31F]/20" />
             <div className="absolute -right-12 bottom-6 size-32 rounded-full bg-white/15" />
+            <div className="absolute left-[14%] top-10 size-3 rounded-full bg-[#FFC31F]/80" />
           </div>
 
           {/* Texto em marinho profundo FIXO: o fundo céu não muda no tema

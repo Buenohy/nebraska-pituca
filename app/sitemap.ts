@@ -8,7 +8,7 @@ export const dynamic = 'force-static';
 // Data fixa de release: estável entre builds (new Date() mudaria o
 // sitemap a cada build sem o conteúdo ter mudado).
 // Atualize ao publicar uma mudança real de conteúdo.
-const LAST_MODIFIED = new Date('2026-12-24');
+const LAST_MODIFIED = new Date('2026-12-27');
 
 type Route = {
   path: string;

@@ -1,4 +1,3 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Mail } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
@@ -9,6 +8,7 @@ import {
   AccordionTrigger,
 } from '@/components/ui/accordion';
 import ContactCard from '@/components/ContactCard';
+import { pageMetadata } from '@/lib/metadata';
 import { IDADE_CHIPS, type Idade } from '@/lib/products';
 import {
   DUVIDA_MESSAGE,
@@ -19,36 +19,12 @@ import {
 } from '@/lib/site';
 import { TEXT_LINK_CLASSES } from '@/lib/utils';
 
-const PAGE_TITLE = 'Perguntas frequentes sobre mamadeiras e chupetas | Pituca';
-const PAGE_DESCRIPTION =
-  'Esterilização, troca de bicos, BPA, selo do Inmetro, onde comprar e revenda: as respostas da Pituca para as dúvidas mais comuns de mães, pais e lojistas.';
-
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Perguntas frequentes sobre mamadeiras e chupetas',
-  description: PAGE_DESCRIPTION,
-  openGraph: {
-    type: 'website',
-    locale: 'pt_BR',
-    siteName: 'Pituca',
-    url: '/faq',
-    title: PAGE_TITLE,
-    description: PAGE_DESCRIPTION,
-    images: [
-      {
-        url: '/og-pituca.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'Logo Pituca — Coisa de criança.®',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: PAGE_TITLE,
-    description: PAGE_DESCRIPTION,
-    images: ['/og-pituca.jpg'],
-  },
-};
+  description:
+    'Esterilização, troca de bicos, BPA, selo do Inmetro, onde comprar e revenda: as respostas da Pituca para as dúvidas mais comuns de mães, pais e lojistas.',
+  path: '/faq',
+});
 
 type FaqItem = {
   value: string;

@@ -1,7 +1,7 @@
-import type { Metadata } from 'next';
 import { Clock, Mail, MapPin, Phone, Store } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 import ContactCard from '@/components/ContactCard';
+import { pageMetadata } from '@/lib/metadata';
 import {
   ADDRESS_DISPLAY,
   DUVIDA_MESSAGE,
@@ -15,36 +15,12 @@ import {
   whatsappLink,
 } from '@/lib/site';
 
-const PAGE_TITLE = 'Contato | Pituca';
-const PAGE_DESCRIPTION =
-  'Fale com a Pituca: WhatsApp e telefone (11) 4506-9199 ou contato@pituca.com.br. Atendimento de segunda a sexta, das 8h às 17h. Ipiranga, São Paulo/SP.';
-
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Contato',
-  description: PAGE_DESCRIPTION,
-  openGraph: {
-    type: 'website',
-    locale: 'pt_BR',
-    siteName: 'Pituca',
-    url: '/contato',
-    title: PAGE_TITLE,
-    description: PAGE_DESCRIPTION,
-    images: [
-      {
-        url: '/og-pituca.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'Logo Pituca — Coisa de criança.®',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: PAGE_TITLE,
-    description: PAGE_DESCRIPTION,
-    images: ['/og-pituca.jpg'],
-  },
-};
+  description:
+    'Fale com a Pituca: WhatsApp e telefone (11) 4506-9199 ou contato@pituca.com.br. Atendimento de segunda a sexta, das 8h às 17h. Ipiranga, São Paulo/SP.',
+  path: '/contato',
+});
 
 export default function ContatoPage() {
   return (

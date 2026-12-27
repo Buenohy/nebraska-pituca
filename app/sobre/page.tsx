@@ -1,39 +1,16 @@
-import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Check, Eye, HeartHandshake, Target } from 'lucide-react';
 import { ButtonDefault } from '@/components/ButtonDefault';
+import { pageMetadata } from '@/lib/metadata';
 
-const PAGE_TITLE = 'Sobre a Pituca — fábrica brasileira desde 1970';
-const PAGE_DESCRIPTION =
-  'Desde 1970 no Ipiranga, em São Paulo, a Pituca — marca da Nebraska — fabrica mamadeiras e chupetas com segurança de indústria e carinho de família.';
-
-export const metadata: Metadata = {
-  title: { absolute: PAGE_TITLE },
-  description: PAGE_DESCRIPTION,
-  openGraph: {
-    type: 'website',
-    locale: 'pt_BR',
-    siteName: 'Pituca',
-    url: '/sobre',
-    title: PAGE_TITLE,
-    description: PAGE_DESCRIPTION,
-    images: [
-      {
-        url: '/og-pituca.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'Logo Pituca — Coisa de criança.®',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: PAGE_TITLE,
-    description: PAGE_DESCRIPTION,
-    images: ['/og-pituca.jpg'],
-  },
-};
+export const metadata = pageMetadata({
+  title: 'Sobre a Pituca — fábrica brasileira desde 1970',
+  absoluteTitle: true,
+  description:
+    'Desde 1970 no Ipiranga, em São Paulo, a Pituca — marca da Nebraska — fabrica mamadeiras e chupetas com segurança de indústria e carinho de família.',
+  path: '/sobre',
+});
 
 /**
  * Linha do tempo da história (3 marcos do copy deck, seção 3.2).
